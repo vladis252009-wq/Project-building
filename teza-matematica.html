@@ -4,18 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teză matematică XII</title>
-<meta name="claude:search" content="Aplicație de exersare pentru teza la matematică, clasa a XII-a: test generat cu 9 itemi și 27 de exerciții, verificare automată cu rezolvări pas cu pas, antrenament adaptiv pe teme, teorie și progres. Teme: limite, progresii, continuitate, derivate, asimptote, cubul și asemănarea triunghiurilor. Arată ca un caiet de matematică cu pătrățele, în albastru de cerneală.">
+<meta name="claude:search" content="Aplicație de exersare pentru teza la matematică, clasa a XII-a: test generat cu 9 itemi și 27 de exerciții, verificare automată cu rezolvări pas cu pas, antrenament adaptiv pe teme, teorie și progres. Teme: limite, progresii, continuitate, derivate, asimptote, cubul și asemănarea triunghiurilor. Temă neagră cu accente discrete galben-închis și caroiaj fin, ca un caiet de matematică pe timp de noapte.">
 <style>
-:root{--bg:#fff;--ink:#16171d;--mute:#5a5e6e;--line:#dde0ea;--grid:rgba(29,43,216,.06);--pri:#1d2bd8;--prih:#1522a8;--onpri:#fff;--soft:#eef0ff;--card:#fff;--field:#fff;--ok:#0e7a3b;--okbg:#e6f5ec;--bad:#c42318;--badbg:#fdecea;--hint:#fff6db;--hintink:#5e4200;--head:#1d2bd8;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c0d17;--ink:#e8e9f2;--mute:#a3a7ba;--line:#2a2d42;--grid:rgba(140,150,255,.05);--pri:#8792ff;--prih:#a3abff;--onpri:#0c0d17;--soft:#1a1d38;--card:#14162a;--field:#0f1121;--ok:#52c985;--okbg:#0f2a1b;--bad:#ff7a6e;--badbg:#361613;--hint:#2a230f;--hintink:#f1d58f;--head:#151a63;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0c0d17;--ink:#e8e9f2;--mute:#a3a7ba;--line:#2a2d42;--grid:rgba(140,150,255,.05);--pri:#8792ff;--prih:#a3abff;--onpri:#0c0d17;--soft:#1a1d38;--card:#14162a;--field:#0f1121;--ok:#52c985;--okbg:#0f2a1b;--bad:#ff7a6e;--badbg:#361613;--hint:#2a230f;--hintink:#f1d58f;--head:#151a63;color-scheme:dark}
+:root{--bg:#000;--ink:#ece8dc;--mute:#9a9483;--line:#2a2618;--grid:rgba(201,162,39,.055);--pri:#cfa93a;--prih:#e0bd52;--onpri:#000;--soft:#1c1708;--card:#0a0a08;--field:#000;--ok:#7fc98f;--okbg:#0e1d12;--bad:#ff8a7a;--badbg:#2a0f0b;--hint:#1d1806;--hintink:#e3cd84;--head:#000;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:70px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;-webkit-tap-highlight-color:transparent}
-header{background:var(--head);color:#fff;background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:22px 22px;padding:18px max(16px,env(safe-area-inset-left)) 14px}
+header{background:var(--head);color:var(--ink);background-image:linear-gradient(rgba(201,162,39,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(201,162,39,.12) 1px,transparent 1px);background-size:22px 22px;border-bottom:1px solid var(--line);padding:18px max(16px,env(safe-area-inset-left)) 14px}
 header div{max-width:760px;margin:0 auto}
 h1{font-size:clamp(28px,6vw,40px);line-height:1.05;margin:0;letter-spacing:-.01em;font-weight:800}
+h1 span{color:var(--pri)}
 header p{margin:6px 0 0;opacity:.88;font-size:15px}
 nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 nav div{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -105,7 +104,7 @@ ol.st li{margin:3px 0}
 .plan .n{font-weight:800;color:var(--pri)}
 .sw{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px;cursor:pointer;border-top:1px solid var(--line)}
 .sw input{appearance:none;flex:none;width:50px;height:30px;border-radius:15px;background:var(--line);position:relative;cursor:pointer;transition:background .15s;margin:0}
-.sw input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .15s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .15s}
 .sw input:checked{background:var(--pri)}
 .sw input:checked::after{left:23px}
 .sw span small{display:block;color:var(--mute);font-size:14px}
@@ -133,7 +132,7 @@ details.th[open]>summary::after{content:"−"}
 details.th .in{padding:0 16px 16px}
 .exm{background:var(--soft);border-radius:12px;padding:10px 14px;margin:10px 0}
 .exm>b{display:block;font-size:14px;color:var(--pri);margin-bottom:2px}
-.modal{position:fixed;inset:0;z-index:50;background:rgba(5,6,20,.55);display:grid;place-items:center;padding:16px}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.75);display:grid;place-items:center;padding:16px}
 .modal[hidden]{display:none}
 .modal .card{max-width:420px;width:100%;margin:0;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .banner{background:var(--badbg);color:var(--bad);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-weight:600}
@@ -148,7 +147,7 @@ details.th .in{padding:0 16px 16px}
 </head>
 <body>
 <header><div>
-<h1>Teză la matematică</h1>
+<h1>Teză la <span>matematică</span></h1>
 <p>Clasa a XII-a · test, antrenament și teorie</p>
 </div></header>
 <nav><div role="tablist" aria-label="Secțiuni">
