@@ -7,5 +7,5 @@ const ctx={console,Math,JSON,Date,Number,String,Object,Array,Set,RegExp,isFinite
 vm.createContext(ctx);vm.runInContext(code,ctx);
 const T=ctx.T12;const r=T.selfTest(200),p=T.parserTest();
 for(const [id,x] of Object.entries(r.topics))console.log(id.padEnd(5),`${x.n-x.fail}/${x.n} ok`,x.adevarat_fals?`A/F=${x.adevarat_fals}`:'',x.continua_discontinua?`cont/disc=${x.continua_discontinua}`:'',x.fail?JSON.stringify(x.sample,null,1):'');
-console.log('parser:',p.length?'FAIL '+JSON.stringify(p):'ok');
+console.log('parser+calculator:',p.length?'FAIL '+JSON.stringify(p):'ok');
 process.exit(r.ok&&!p.length?0:1);

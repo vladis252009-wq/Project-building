@@ -88,13 +88,13 @@ ol.st li{margin:3px 0}
 .hintbox{background:var(--hint);color:var(--hintink);border-radius:12px;padding:10px 14px;margin:10px 0}
 .bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
 .bar>i{display:block;height:100%;border-radius:5px;background:var(--ok)}
-.bar>i.lo{background:var(--bad)}
+.bar>i.lo{background:var(--bad)}.bar>i.mid{background:var(--pri)}
 .trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
 .trow:first-child{border-top:0}
 .trow .bar{grid-column:1/-1}
 .trow b{font-weight:600}
 .pct{font-variant-numeric:tabular-nums;font-weight:700}
-.pct.lo{color:var(--bad)}.pct.hi{color:var(--ok)}
+.pct.lo{color:var(--bad)}.pct.mid{color:var(--pri)}.pct.hi{color:var(--ok)}
 .dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
 .dots i{width:11px;height:11px;border-radius:50%;background:var(--pri)}
 .dots i.x{background:var(--bad)}
@@ -140,6 +140,19 @@ details.th .in{padding:0 16px 16px}
 .hist{list-style:none;margin:0;padding:0}
 .hist li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
 .hist li:first-child{border-top:0}
+.cio{margin:10px 0 4px;border:1px dashed var(--line);border-radius:12px;padding:0 12px}
+.cio>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:600;color:var(--mute);font-size:15px}
+.cio>summary::before{content:"+";color:var(--pri);font-size:20px;width:14px}
+.cio[open]>summary::before{content:"−"}
+.cio .calc{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
+.cio .calc input{flex:1 1 180px;font:16px/1 inherit;font-family:inherit;height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink)}
+.cio .calc input:focus,.cio textarea:focus{border-color:var(--pri);outline:none}
+.cio output{min-width:70px;font-weight:700;color:var(--pri);font-variant-numeric:tabular-nums}
+.cio textarea{display:block;width:100%;min-height:84px;margin:0 0 12px;font:16px/1.45 inherit;font-family:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);resize:vertical}
+.btn.sm{min-height:44px;padding:0 14px;font-size:15px}
+.live{display:flex;align-items:center;gap:10px;margin:-2px 0 12px;font-size:14px;color:var(--mute)}
+.live .bar{flex:1;height:8px}
+.sync{font-size:13px;color:var(--mute);margin:10px 0 0}
 .msg{color:var(--bad);font-size:14px;min-height:0;margin:6px 0 0}
 @media (max-width:420px){.ex{grid-template-columns:24px minmax(0,1fr)}.score .big{font-size:48px}input.ans{width:150px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -511,7 +524,25 @@ function selfTest(N=200){
 function parserTest(){const cases=[['0.5',.5],['0,5',.5],['1/2',.5],['-4/5',-.8],['−4/5',-.8],[' 3 ',3],['x = 2',2],['35,3°',35.3],['12 cm',12],['4/-5',-.8],['-(4/5)',-.8],['.5',.5],['abc',NaN],['1/0',NaN],['',NaN],['2/',NaN]];
   return cases.filter(([s,v])=>{const r=parseNum(s);return isNaN(v)?!isNaN(r):Math.abs(r-v)>1e-12;});}
 
-const API={TOPICS,G,V,gen,check,parseNum,selfTest,parserTest};
+/* calculator pentru ciornă: + − × / ^ ( ) √ π, sin/cos/tg și arccos/arcsin/arctg în grade, ln, lg */
+function calc(src){
+  let s=String(src).toLowerCase().replace(/[−–—]/g,'-').replace(/[×·]/g,'*').replace(/[÷:]/g,'/').replace(/,/g,'.').replace(/\s+/g,'')
+    .replace(/arccos|acos/g,'C').replace(/arcsin|asin/g,'S').replace(/arctg|arctan|atan/g,'T').replace(/cos/g,'c').replace(/sin/g,'s').replace(/tan|tg/g,'t')
+    .replace(/sqrt|√/g,'r').replace(/ln/g,'l').replace(/lg|log/g,'g').replace(/π|pi/g,'p').replace(/²/g,'^2').replace(/³/g,'^3').replace(/°/g,'');
+  if(!s)throw 0;let i=0;const pk=()=>s[i],D=Math.PI/180;
+  const F1={C:x=>Math.acos(x)/D,S:x=>Math.asin(x)/D,T:x=>Math.atan(x)/D,c:x=>Math.cos(x*D),s:x=>Math.sin(x*D),t:x=>Math.tan(x*D),r:Math.sqrt,l:Math.log,g:Math.log10};
+  const ex=()=>{let v=te();while(pk()==='+'||pk()==='-'){const o=s[i++],w=te();v=o==='+'?v+w:v-w;}return v;};
+  const te=()=>{let v=un();while(pk()&&/[*\/\d.(p]|[CSTcstrlg]/.test(pk())){let o=pk();if(o==='*'||o==='/')i++;else o='*';const w=un();v=o==='*'?v*w:v/w;}return v;};
+  const un=()=>{if(pk()==='-'){i++;return -un();}if(pk()==='+'){i++;return un();}return pw();};
+  const pw=()=>{const b=at();if(pk()==='^'){i++;return Math.pow(b,un());}return b;};
+  const at=()=>{const c=pk();if(c==='('){i++;const v=ex();if(s[i]!==')')throw 0;i++;return v;}
+    if(c==='p'){i++;return Math.PI;}if(F1[c]){i++;return F1[c](pw());}
+    const m=s.slice(i).match(/^(\d+(\.\d*)?|\.\d+)/);if(!m)throw 0;i+=m[0].length;return parseFloat(m[0]);};
+  const v=ex();if(i!==s.length||!isFinite(v))throw 0;return v;
+}
+function calcTest(){const C=[['25*2/5',10],['2,5+0,5',3],['−3^2',-9],['(−3)^2',9],['√6/3',Math.sqrt(6)/3],['arccos(√6/3)',35.26438968],['cos60',.5],['2(3+4)',14],['2√2',2*Math.sqrt(2)],['9-25)/8',NaN],['1/2+1/3',5/6],['(9−25)/8',-2],['2·3',6],['10:4',2.5],['ln1',0],['x²',NaN]];
+  return C.filter(([e,v])=>{let r;try{r=calc(e);}catch(_){r=NaN;}return isNaN(v)?!isNaN(r):Math.abs(r-v)>1e-6;});}
+const API={TOPICS,G,V,gen,check,parseNum,selfTest,parserTest,calc,calcTest};
 if(typeof globalThis!=='undefined')globalThis.T12=API;
 
 /* ================= desene SVG ================= */
@@ -552,13 +583,46 @@ if(typeof document==='undefined')return;
 /* ================= stare aplicație ================= */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const S={stats:store.get('t12.stats',{}),hist:store.get('t12.hist',[]),test:store.get('t12.test',null),opts:store.get('t12.opts',{timer:true,adapt:true}),
-  pr:{topic:null,ex:null,val:null,done:false,hint:false,c:0,t:0,streak:0,msg:''}};
+  pr:{topic:null,ex:null,val:null,done:false,hint:false,c:0,t:0,streak:0,msg:'',note:'',cio:true}};
 let saveT=0;
-const saveTest=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{S.test?store.set('t12.test',S.test):store.del('t12.test');},250);};
+const flushTest=()=>{clearTimeout(saveT);S.test?store.set('t12.test',S.test):store.del('t12.test');};
+const saveTest=()=>{clearTimeout(saveT);saveT=setTimeout(flushTest,250);};
+addEventListener('pagehide',()=>{flushTest();writeCloud();});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){flushTest();writeCloud();}});
 const acc=id=>{const s=S.stats[id];return s&&s.t?s.c/s.t:null;};
 const weakAcc=id=>{const s=S.stats[id];return s&&s.t>=3?s.c/s.t:null;};
-function rec(id,ok){const s=S.stats[id]||(S.stats[id]={c:0,t:0});s.t++;if(ok)s.c++;store.set('t12.stats',S.stats);}
+function rec(id,ok){const s=S.stats[id]||(S.stats[id]={c:0,t:0});s.t++;if(ok)s.c++;store.set('t12.stats',S.stats);pushCloud();}
+/* progres salvat în contul Claude (persistă între reîncărcări și dispozitive); localStorage rămâne copie locală */
+S.resetAt=store.get('t12.resetAt',0);
+const cloud={ref:null,state:'local',busy:false,again:false,t:0};
+function syncTxt(){return cloud.state==='cloud'?'Progresul se salvează în contul tău Claude — rămâne și după reîncărcare.':cloud.state==='wait'?'Se conectează la contul tău…':'Progresul se salvează doar în acest browser.';}
+function showSync(){const e=document.getElementById('sync');if(e)e.textContent=syncTxt();}
+function pushCloud(){if(!cloud.ref)return;clearTimeout(cloud.t);cloud.t=setTimeout(writeCloud,1200);}
+async function writeCloud(){if(!cloud.ref)return;if(cloud.busy){cloud.again=true;return;}cloud.busy=true;
+  try{await cloud.ref.set({stats:S.stats,hist:S.hist,resetAt:S.resetAt,at:Date.now()});}catch(e){}
+  cloud.busy=false;if(cloud.again){cloud.again=false;writeCloud();}}
+function mergeRemote(r){
+  if(!r||typeof r!=='object')return;const rr=r.resetAt||0;
+  if(rr>S.resetAt){S.stats=JSON.parse(JSON.stringify(r.stats||{}));S.hist=(r.hist||[]).slice();S.resetAt=rr;}
+  else if(rr===S.resetAt){
+    for(const [k,v] of Object.entries(r.stats||{}))if(v&&typeof v.t==='number'&&(!S.stats[k]||v.t>S.stats[k].t))S.stats[k]={c:v.c|0,t:v.t|0};
+    const seen=new Set(S.hist.map(h=>h.at));for(const h of r.hist||[])if(h&&!seen.has(h.at))S.hist.push({...h});S.hist.sort((a,b)=>a.at-b.at);S.hist=S.hist.slice(-30);}
+  store.set('t12.stats',S.stats);store.set('t12.hist',S.hist);store.set('t12.resetAt',S.resetAt);
+}
+async function connectCloud(){
+  try{if(!window.claude||typeof window.claude.use!=='function')return;cloud.state='wait';showSync();
+    const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
+    if(!db||!user){cloud.state='local';showSync();return;}
+    const id=await user.id();if(!id){cloud.state='local';showSync();return;}
+    const ref=db.doc('data/users/'+id+'/progres');
+    let snap=null;for(let k=0;k<3&&!snap;k++){try{const sn=await ref.get();if(!sn.metadata||!sn.metadata.fromCache||sn.exists)snap=sn;}catch(e){}if(!snap)await new Promise(r=>setTimeout(r,1500));}
+    if(!snap){cloud.state='local';showSync();return;}
+    if(snap.exists)mergeRemote(snap.data());
+    cloud.ref=ref;cloud.state='cloud';writeCloud();show(true);
+  }catch(e){cloud.state='local';showSync();}
+}
 const pctTxt=x=>Math.round(x*100)+'%';
+const tier=a=>a===null||a===undefined?'':a<.5?'lo':a<.7?'mid':'hi';
 
 /* ---------- modal ---------- */
 let modalCb=null;
@@ -590,13 +654,27 @@ function fbHTML(ex,val,st,open){
   ${ok?`<p>Răspuns: ${ansText(ex)}</p>`:`<p>Răspunsul tău: ${you}</p><p>Răspuns corect: <b>${ansText(ex)}</b></p>`}
   <details class="sol" ${open?'open':''}><summary>Rezolvare pas cu pas</summary>${ex.solFig?`<div>${figHTML(ex.solFig)}</div>`:''}<ol class="st">${ex.sol.map(l=>`<li>${nb(l)}</li>`).join('')}</ol></details></div>`;
 }
+function cioHTML(u,note,open){
+  return `<details class="cio" data-cio="${u}" ${open?'open':''}><summary>Ciornă și calculator</summary>
+  <div class="calc"><input id="calc-${u}" data-calc="${u}" placeholder="ex: (9−25)/8 · √6/3 · arccos(0,5)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="text" enterkeyhint="done" aria-label="Calculator"><output id="co-${u}" aria-live="polite"></output><button class="btn sm" data-act="calcadd" data-u="${u}">Adaugă în notițe</button></div>
+  <textarea id="note-${u}" data-note="${u}" placeholder="Notițe, pași intermediari…" aria-label="Notițe">${esc(note||'')}</textarea></details>`;
+}
+function getNote(u){if(S.pr.ex&&S.pr.ex.uid===u)return S.pr.note||'';return S.test?S.test.ans['_n_'+u]||'':'';}
+function setNote(u,v){if(S.pr.ex&&S.pr.ex.uid===u){S.pr.note=v;return;}if(S.test){S.test.ans['_n_'+u]=v;saveTest();}}
+function calcOut(u){const i=document.getElementById('calc-'+u),o=document.getElementById('co-'+u);if(!i||!o)return null;
+  if(blank(i.value)){o.textContent='';return null;}try{const v=calc(i.value);o.textContent='= '+fmt(v);return v;}catch(e){o.textContent='= ?';return null;}}
+function calcAdd(u){const i=document.getElementById('calc-'+u),t=document.getElementById('note-'+u);if(!i||!t)return;const v=calcOut(u);if(v===null)return;
+  t.value=(t.value&&!t.value.endsWith('\n')?t.value+'\n':t.value)+i.value.trim()+' = '+fmt(v);setNote(u,t.value);i.value='';calcOut(u);i.focus();}
 function getVal(u){if(S.pr.ex&&S.pr.ex.uid===u)return S.pr.val;return S.test?S.test.ans[u]:undefined;}
 function setVal(u,v){if(S.pr.ex&&S.pr.ex.uid===u){S.pr.val=v;return;}if(S.test){S.test.ans[u]=v;saveTest();updateBar();}}
 function findEx(u){if(S.pr.ex&&S.pr.ex.uid===u)return S.pr.ex;if(S.test)for(const it of S.test.items)for(const e of it.exs)if(e.uid===u)return e;return null;}
 function refreshBox(u,focus){const ex=findEx(u),box=$(`[data-box="${u}"]`);if(!ex||!box)return;box.innerHTML=fieldHTML(ex,getVal(u),false);if(focus){const i=$(`#in-${u}-${focus}`);i&&i.focus();}}
 
 document.addEventListener('input',e=>{
-  const t=e.target;if(!t.matches('input.ans'))return;const u=t.dataset.u,f=t.dataset.f,ex=findEx(u);if(!ex)return;
+  const t=e.target;
+  if(t.dataset&&t.dataset.calc){calcOut(t.dataset.calc);return;}
+  if(t.dataset&&t.dataset.note){setNote(t.dataset.note,t.value);return;}
+  if(!t.matches('input.ans'))return;const u=t.dataset.u,f=t.dataset.f,ex=findEx(u);if(!ex)return;
   let v=getVal(u);
   if(f==='v')v=t.value;else if(f==='x')v={k:'disc',x:t.value};else v=Object.assign({},v||{},{[f]:t.value});
   setVal(u,v);
@@ -605,6 +683,7 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('focusout',e=>{const t=e.target;if(t.matches&&t.matches('input.ans')){const fld=t.closest('.fld');if(fld)fld.classList.toggle('inv',!blank(t.value)&&isNaN(parseNum(t.value)));}});
 document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.calc){e.preventDefault();calcAdd(e.target.dataset.calc);return;}
   if(e.key!=='Enter'||!e.target.matches||!e.target.matches('input.ans'))return;e.preventDefault();
   const u=e.target.dataset.u;
   if(S.pr.ex&&S.pr.ex.uid===u){const ins=$$('#v-antrenament input.ans:not([disabled])');const i=ins.indexOf(e.target);if(i<ins.length-1)ins[i+1].focus();else prCheck();return;}
@@ -627,11 +706,13 @@ document.addEventListener('click',e=>{
     prcheck:()=>prCheck(),next:()=>nextPractice(true),
     learn:()=>{location.hash='teorie';const d=$('#th-'+S.pr.ex.topic);if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:'start'}),30);}},
     trainTopic:()=>{S.pr.topic=b.dataset.t;location.hash='antrenament';nextPractice();},
-    reset:()=>ask('Resetezi progresul?','Se șterg toate statisticile pe teme și istoricul testelor. Testul în curs rămâne.','Da, resetează','Anulează',()=>{S.stats={};S.hist=[];store.del('t12.stats');store.del('t12.hist');renderProgress();}),
+    reset:()=>ask('Resetezi progresul?','Se șterg toate statisticile pe teme și istoricul testelor. Testul în curs rămâne.','Da, resetează','Anulează',()=>{S.stats={};S.hist=[];S.resetAt=Date.now();store.del('t12.stats');store.del('t12.hist');store.set('t12.resetAt',S.resetAt);writeCloud();renderProgress();}),
+    calcadd:()=>calcAdd(b.dataset.u),
     opt:()=>{}
   };
   acts[a]&&acts[a]();
 });
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.cio&&S.pr.ex&&d.dataset.cio===S.pr.ex.uid)S.pr.cio=d.open;},true);
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='o-timer'||t.id==='o-adapt'){S.opts={timer:$('#o-timer').checked,adapt:$('#o-adapt').checked};store.set('t12.opts',S.opts);renderTest();const f=$('#'+t.id);f&&f.focus();}});
 
 /* ================= TEST ================= */
@@ -659,7 +740,7 @@ function finishTest(auto){
   const T=S.test;if(!T||T.done)return;let s=0;
   for(const e of allEx()){const st=check(e,T.ans[e.uid]);T.ans['_st_'+e.uid]=st;if(st==='ok')s++;rec(e.topic,st==='ok');}
   T.done=true;T.auto=!!auto;T.end=Date.now();T.score=s;
-  S.hist.push({at:T.end,s,n:allEx().length,min:Math.round((T.end-T.start)/60000)});S.hist=S.hist.slice(-30);store.set('t12.hist',S.hist);
+  S.hist.push({at:T.end,s,n:allEx().length,min:Math.round((T.end-T.start)/60000)});S.hist=S.hist.slice(-30);store.set('t12.hist',S.hist);pushCloud();
   store.set('t12.test',T);renderTest();scrollTo(0,0);
 }
 function timeLeft(){return S.test&&S.test.endAt?S.test.endAt-Date.now():null;}
@@ -681,7 +762,7 @@ function renderTest(){
     const plan=planCounts(S.opts.adapt),last=S.hist[S.hist.length-1],tot=Object.values(plan).reduce((a,b)=>a+b,0);
     const extra=TOPICS.some(t=>plan[t.id]!==3);
     v.innerHTML=`<div class="card"><h2>Test nou</h2><p class="mute" style="margin:0">${tot} de exerciții generate aleatoriu, câte un item pentru fiecare temă — exact ca la teză. Primești punctaj pe exercițiu, pe temă și total, plus rezolvările.</p>
-      <ul class="plan">${TOPICS.map(t=>{const a=weakAcc(t.id),k=plan[t.id];return `<li><span class="n">${t.n}</span><span>${t.name}${a!==null&&a<.7?` <span class="tag">slab · ${pctTxt(a)}</span>`:''}</span><span class="dots" aria-label="${k} exerciții">${Array.from({length:k},(_,i)=>`<i class="${i>=3?'x':''}"></i>`).join('')}</span></li>`;}).join('')}</ul>
+      <ul class="plan">${TOPICS.map(t=>{const a=weakAcc(t.id),k=plan[t.id];return `<li><span class="n">${t.n}</span><span>${t.name}${a!==null&&a<.7?` <span class="tag">${pctTxt(a)}</span>`:''}</span><span class="dots" aria-label="${k} exerciții">${Array.from({length:k},(_,i)=>`<i class="${i>=3?'x':''}"></i>`).join('')}</span></li>`;}).join('')}</ul>
       ${extra?'<p class="small mute" style="margin:-4px 0 10px">Punctele roșii sunt exerciții în plus la temele unde ai sub 70%.</p>':''}
       <label class="sw" for="o-timer"><span>Cronometru 90 de minute<small>La final testul se verifică automat.</small></span><input type="checkbox" id="o-timer" ${S.opts.timer?'checked':''}></label>
       <label class="sw" for="o-adapt" style="margin-bottom:14px"><span>Test adaptiv<small>Mai multe exerciții din temele slabe (sub 70%), dar toate temele rămân.</small></span><input type="checkbox" id="o-adapt" ${S.opts.adapt?'checked':''}></label>
@@ -695,9 +776,9 @@ function renderTest(){
     const s=T.score,n=exs.length,p=s/n;
     const msg=p>=.9?'Excelent — ești gata de teză!':p>=.7?'Bine! Mai repetă temele marcate cu roșu.':'Mai exersează temele marcate cu roșu — rezolvările de mai jos te ajută.';
     const rows=T.items.map(it=>{const t=TI[it.t],k=it.exs.filter(e=>T.ans['_st_'+e.uid]==='ok').length,q=k/it.exs.length;
-      return `<div class="trow"><b>${t.n}. ${t.name}</b><span class="pct ${q<.7?'lo':'hi'}">${k}/${it.exs.length}</span><div class="bar"><i class="${q<.7?'lo':''}" style="width:${Math.max(q*100,0)}%"></i></div></div>`;}).join('');
+      return `<div class="trow"><b>${t.n}. ${t.name}</b><span class="pct ${tier(q)}">${k}/${it.exs.length}</span><div class="bar"><i class="${tier(q)}" style="width:${q*100}%"></i></div></div>`;}).join('');
     head=`<div class="card">${T.auto?'<div class="banner">Timpul a expirat — testul a fost verificat automat.</div>':''}
-      <div class="score"><span class="big">${s}<small> / ${n}</small></span><span class="pct ${p<.7?'lo':'hi'}" style="font-size:22px">${pctTxt(p)}</span></div>
+      <div class="score"><span class="big">${s}<small> / ${n}</small></span><span class="pct ${tier(p)}" style="font-size:22px">${pctTxt(p)}</span></div>
       <p style="margin:6px 0 12px">${msg}</p>
       <h3 style="margin:8px 0 2px">Pe teme</h3>${rows}
       <div class="row" style="margin-top:16px"><button class="btn p" data-act="newtest">Test nou</button>${s<n?'<button class="btn" data-act="practiceWeak">Exersează punctele slabe</button>':''}</div>
@@ -708,7 +789,7 @@ function renderTest(){
     return `<div class="card item"><div class="ihead"><span class="num">${t.n}</span><div><h3>${t.title}${it.exs.length>3?` <span class="tag">+${it.exs.length-3}</span>`:''}</h3><p class="intro">${t.intro}</p></div></div>
       ${fig?`<div>${fig}</div>`:''}
       ${it.exs.map((e,j)=>{const val=T.ans[e.uid],st=T.ans['_st_'+e.uid];return `<div class="ex"><span class="lt">${'abcdefg'[j]})</span><div><div class="q">${nb(e.q)}</div>
-        <div class="box" data-box="${e.uid}">${fieldHTML(e,val,done)}</div>${done?fbHTML(e,val,st,st!=='ok'):''}</div></div>`;}).join('')}</div>`;}).join('');
+        <div class="box" data-box="${e.uid}">${fieldHTML(e,val,done)}</div>${done?fbHTML(e,val,st,st!=='ok'):''}${cioHTML(e.uid,T.ans['_n_'+e.uid],!!T.ans['_n_'+e.uid])}</div></div>`;}).join('')}</div>`;}).join('');
   const bot=done?'':`<div class="bot"><div class="info"><div class="l1"><span id="bar-n"></span>${T.endAt?`<span>Timp: <span class="timer" id="timer"></span></span>`:''}</div><div class="bar"><i id="bar-p" style="width:0"></i></div></div><button class="btn p" data-act="finish">Verifică</button></div>`;
   v.innerHTML=head+items+(done?`<div class="row" style="justify-content:center"><button class="btn p" data-act="newtest">Test nou</button></div>`:`<p style="text-align:center;margin:0 0 12px"><button class="btn g" data-act="quit">Renunță la test</button></p>`)+bot;
   updateBar();tick();
@@ -723,7 +804,7 @@ function nextPractice(focus){
   if(!S.pr.topic)S.pr.topic=Object.keys(S.stats).length?'weak':'mix';
   const tp=S.pr.topic,prev=S.pr.ex&&S.pr.ex.q;
   let id=tp==='weak'?pickWeak():tp==='mix'?pick(TOPICS).id:tp,e;let g=0;do{e=gen(id);}while(e.q===prev&&g++<20);
-  Object.assign(S.pr,{ex:e,val:null,done:false,hint:false,msg:''});renderPractice();
+  Object.assign(S.pr,{ex:e,val:null,done:false,hint:false,msg:'',note:''});renderPractice();
   if(focus){const i=$('#v-antrenament input.ans');if(i&&matchMedia('(hover:hover)').matches)i.focus();else{const c=$('#pr-card');c&&c.scrollIntoView({block:'nearest'});}}
 }
 function prCheck(){
@@ -733,13 +814,16 @@ function prCheck(){
   P.done=true;P.st=st;P.t++;if(st==='ok'){P.c++;P.streak++;}else P.streak=0;rec(P.ex.topic,st==='ok');renderPractice();
   const n=$('#pr-next');n&&n.focus({preventScroll:true});const f=$('#pr-card .fb');f&&f.scrollIntoView({block:'nearest',behavior:'smooth'});
 }
+function updateLive(){const el=document.getElementById('live');if(!el||!S.pr.ex)return;const t=TI[S.pr.ex.topic],s=S.stats[t.id],a=acc(t.id);
+  el.innerHTML=a===null?`<span>${t.name}: încă fără răspunsuri</span>`:`<span>${t.name}: <b class="pct ${tier(a)}">${pctTxt(a)}</b> (${s.c}/${s.t})</span><div class="bar" aria-hidden="true"><i class="${tier(a)}" style="width:${a*100}%"></i></div>`;}
 function renderPractice(){
   const v=$('#v-antrenament'),P=S.pr;if(!P.ex){nextPractice();return;}
   const e=P.ex,t=TI[e.topic];
-  const chips=[['weak','Punctele mele slabe'],['mix','Toate temele'],...TOPICS.map(t=>[t.id,t.n+'. '+t.name])];
+  const chips=[['weak','Punctele mele slabe'],['mix','Toate temele'],...TOPICS.map(t=>{const a=acc(t.id);return [t.id,t.n+'. '+t.name+(a===null?'':' · '+pctTxt(a))];})];
   const noData=P.topic==='weak'&&!Object.keys(S.stats).length;
   v.innerHTML=`<div class="chips" role="group" aria-label="Alege tema">${chips.map(([id,l])=>`<button class="chip" data-act="topic" data-t="${id}" aria-pressed="${P.topic===id}">${l}</button>`).join('')}</div>
   <div class="sess"><span>Sesiune: <b>${P.c} din ${P.t}</b> corecte</span><span>${P.streak>1?`Serie: <b>${P.streak}</b> la rând`:''}</span></div>
+  <div class="live" id="live"></div>
   ${noData?'<p class="small mute" style="margin:-4px 0 10px">Încă nu ai date — primești exerciții din toate temele până afli unde greșești.</p>':''}
   <div class="card" id="pr-card"><p class="kicker">Tema ${t.n} · ${t.name}</p><p class="intro" style="margin:0 0 6px">${t.intro}</p>
     ${e.fig?`<div>${figHTML(e.fig)}</div>`:''}
@@ -748,8 +832,10 @@ function renderPractice(){
     <p class="msg" id="pr-msg" aria-live="polite">${esc(P.msg)}</p>
     ${P.hint&&!P.done?`<div class="hintbox"><b>Indiciu:</b> ${e.hint}</div>`:''}
     ${P.done?fbHTML(e,P.val,P.st,true):''}
+    ${cioHTML(e.uid,P.note,P.cio)}
     <div class="row" style="margin-top:12px">${P.done?`<button class="btn p" id="pr-next" data-act="next">Următorul →</button><button class="btn g" data-act="learn">Teoria temei</button>`:`<button class="btn p" data-act="prcheck">Verifică</button>${P.hint?'':'<button class="btn" data-act="hint">Indiciu</button>'}`}</div>
   </div>`;
+  updateLive();
   const ch=$('.chip[aria-pressed=true]',v);if(ch&&ch.scrollIntoView)ch.scrollIntoView({block:'nearest',inline:'center'});
 }
 
@@ -787,8 +873,8 @@ function renderTheory(){
 function renderProgress(){
   const tot=Object.values(S.stats).reduce((a,s)=>[a[0]+s.c,a[1]+s.t],[0,0]);
   const rows=TOPICS.map(t=>{const s=S.stats[t.id],a=acc(t.id);
-    return `<div class="trow"><b>${t.n}. ${t.name}</b><span class="pct ${a===null?'':a<.7?'lo':'hi'}">${a===null?'<span class="mute small">fără date</span>':`${pctTxt(a)} <span class="mute small">(${s.c}/${s.t})</span>`}</span>
-      <div class="bar" role="img" aria-label="${a===null?'fără date':pctTxt(a)}"><i class="${a!==null&&a<.7?'lo':''}" style="width:${a===null?0:a*100}%"></i></div></div>`;}).join('');
+    return `<div class="trow"><b>${t.n}. ${t.name}</b><span class="pct ${tier(a)}">${a===null?'<span class="mute small">fără date</span>':`${pctTxt(a)} <span class="mute small">(${s.c}/${s.t})</span>`}</span>
+      <div class="bar" role="img" aria-label="${a===null?'fără date':pctTxt(a)}"><i class="${tier(a)}" style="width:${a===null?0:a*100}%"></i></div></div>`;}).join('');
   const weak=TOPICS.filter(t=>{const a=acc(t.id);return a!==null&&a<.7;});
   const h=S.hist.slice(-8).reverse();
   $('#v-progres').innerHTML=`<div class="card"><h2>Progresul tău</h2>
@@ -796,15 +882,16 @@ function renderProgress(){
     <p style="margin:8px 0 4px">${weak.length?`De lucrat: ${weak.map(t=>`<b>${t.name}</b>`).join(', ')}.`:'Toate temele exersate sunt peste 70%.'}</p>
     ${weak.length?'<button class="btn" data-act="practiceWeak" style="margin:6px 0 6px">Exersează punctele slabe</button>':''}`
     :`<p class="mute">Încă nu ai răspuns la niciun exercițiu. Fă un test sau intră la Antrenament.</p>`}
-    <div style="margin-top:8px">${rows}</div><p class="small mute" style="margin:8px 0 0">Roșu = sub 70% (temă slabă). Se calculează din teste și antrenament.</p></div>
+    <div style="margin-top:8px">${rows}</div><p class="small mute" style="margin:8px 0 0">Verde = 70% sau mai mult · galben = 50–69% · roșu = sub 50%. Temele sub 70% primesc exerciții în plus. Se calculează din teste și antrenament.</p><p class="sync" id="sync">${syncTxt()}</p></div>
     ${h.length?`<div class="card"><h3>Ultimele teste</h3><ul class="hist">${h.map(x=>`<li><span>${new Date(x.at).toLocaleString('ro-RO',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span><span><b>${x.s}/${x.n}</b> · ${pctTxt(x.s/x.n)}${x.min!=null?` · ${x.min} min`:''}</span></li>`).join('')}</ul></div>`:''}
-    <div class="card"><h3>Resetează progresul</h3><p class="mute small" style="margin:4px 0 12px">Șterge statisticile pe teme și istoricul testelor de pe acest dispozitiv.</p><button class="btn d" data-act="reset">Resetează progresul</button></div>`;
+    <div class="card"><h3>Resetează progresul</h3><p class="mute small" style="margin:4px 0 12px">Șterge statisticile pe teme și istoricul testelor (din contul tău și din acest browser).</p><button class="btn d" data-act="reset">Resetează progresul</button></div>`;
 }
 
 /* ================= navigare ================= */
 const VIEWS=['test','antrenament','teorie','progres'];
-function show(){
+function show(soft){
   let h=location.hash.slice(1);if(!VIEWS.includes(h))h='test';
+  if(soft){if(h==='progres')renderProgress();else if(h==='test'&&!S.test)renderTest();else if(h==='antrenament')updateLive();return;}
   for(const x of VIEWS){$('#v-'+x).hidden=x!==h;$('#tab-'+x).setAttribute('aria-selected',x===h);}
   if(h==='test')renderTest();else if(h==='antrenament')renderPractice();else if(h==='teorie')renderTheory();else renderProgress();
 }
@@ -814,7 +901,8 @@ function boot(d){
   if(d&&d.test&&!S.test)S.test=d.test;
   if(S.test&&!S.test.done&&S.test.endAt&&S.test.endAt<=Date.now())finishTest(true);
   show();
-  setTimeout(()=>{try{const r=selfTest(40),p=parserTest();if(r.ok&&!p.length)console.info('Autotest generatoare: OK');else console.warn('Autotest: probleme',r,p);}catch(e){console.warn('Autotest eșuat',e);}},800);
+  connectCloud();
+  setTimeout(()=>{try{const r=selfTest(40),p=parserTest().concat(calcTest());if(r.ok&&!p.length)console.info('Autotest generatoare: OK');else console.warn('Autotest: probleme',r,p);}catch(e){console.warn('Autotest eșuat',e);}},800);
 }
 try{window.claude?.hot?.snapshot?.(()=>({test:S.test}));}catch(e){}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
