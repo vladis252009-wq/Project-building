@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teză matematică XII</title>
+<meta name="claude:search" content="Aplicație de exersare pentru teza la matematică, clasa a XII-a: test generat cu 9 itemi și 27 de exerciții, verificare automată cu rezolvări pas cu pas, antrenament adaptiv pe teme, teorie și progres. Teme: limite, progresii, continuitate, derivate, asimptote, cubul și asemănarea triunghiurilor. Arată ca un caiet de matematică cu pătrățele, în albastru de cerneală.">
+<style>
+:root{--bg:#fff;--ink:#16171d;--mute:#5a5e6e;--line:#dde0ea;--grid:rgba(29,43,216,.06);--pri:#1d2bd8;--prih:#1522a8;--onpri:#fff;--soft:#eef0ff;--card:#fff;--field:#fff;--ok:#0e7a3b;--okbg:#e6f5ec;--bad:#c42318;--badbg:#fdecea;--hint:#fff6db;--hintink:#5e4200;--head:#1d2bd8;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c0d17;--ink:#e8e9f2;--mute:#a3a7ba;--line:#2a2d42;--grid:rgba(140,150,255,.05);--pri:#8792ff;--prih:#a3abff;--onpri:#0c0d17;--soft:#1a1d38;--card:#14162a;--field:#0f1121;--ok:#52c985;--okbg:#0f2a1b;--bad:#ff7a6e;--badbg:#361613;--hint:#2a230f;--hintink:#f1d58f;--head:#151a63;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0c0d17;--ink:#e8e9f2;--mute:#a3a7ba;--line:#2a2d42;--grid:rgba(140,150,255,.05);--pri:#8792ff;--prih:#a3abff;--onpri:#0c0d17;--soft:#1a1d38;--card:#14162a;--field:#0f1121;--ok:#52c985;--okbg:#0f2a1b;--bad:#ff7a6e;--badbg:#361613;--hint:#2a230f;--hintink:#f1d58f;--head:#151a63;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;-webkit-tap-highlight-color:transparent}
+header{background:var(--head);color:#fff;background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:22px 22px;padding:18px max(16px,env(safe-area-inset-left)) 14px}
+header div{max-width:760px;margin:0 auto}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.05;margin:0;letter-spacing:-.01em;font-weight:800}
+header p{margin:6px 0 0;opacity:.88;font-size:15px}
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+nav button{appearance:none;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);font:600 15px/1 inherit;font-family:inherit;height:52px;cursor:pointer;padding:0 4px}
+nav button[aria-selected=true]{color:var(--pri);border-bottom-color:var(--pri)}
+main{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left)) 40px}
+section[hidden]{display:none}
+h2{font-size:24px;line-height:1.15;margin:4px 0 8px}
+h3{font-size:18px;line-height:1.25;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 16px}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 16px/1.1 inherit;font-family:inherit;cursor:pointer;text-decoration:none;touch-action:manipulation}
+.btn:hover{border-color:var(--pri)}
+.btn.p{background:var(--pri);border-color:var(--pri);color:var(--onpri)}
+.btn.p:hover{background:var(--prih);border-color:var(--prih)}
+.btn.g{background:transparent;border-color:transparent;color:var(--pri);padding:0 10px}
+.btn.d{color:var(--bad);border-color:var(--bad);background:transparent}
+.btn.w{width:100%}
+.btn[disabled]{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mx{font-family:"Cambria Math","STIX Two Math","STIX Two Text","Times New Roman",Times,serif;font-size:1.15em;line-height:1.9}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em;line-height:1.25}
+.fr>span{padding:0 .2em;white-space:nowrap}
+.fr>span:first-child{border-bottom:1.4px solid currentColor}
+.lim{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin-right:.15em}
+.lim>span{font-size:.62em;white-space:nowrap}
+.pw{display:inline-flex;align-items:center;vertical-align:middle}
+.pw>b{font-weight:300;font-size:2.7em;line-height:1;margin-right:.08em;transform:scaleX(.6)}
+.pw>span{display:flex;flex-direction:column;gap:.1em}
+.pw>span>span{white-space:nowrap}
+.pw i{font-family:system-ui,-apple-system,sans-serif;font-style:normal;font-size:.8em;color:var(--mute)}
+sup{font-size:.68em;line-height:0}
+.q{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.item{margin:0 0 18px}
+.ihead{display:flex;gap:12px;align-items:flex-start}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--pri);color:var(--onpri);display:grid;place-items:center;font-weight:800}
+.intro{margin:4px 0 0;color:var(--mute);font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--badbg);color:var(--bad);margin-left:6px;vertical-align:2px}
+.ex{border-top:1px dashed var(--line);padding:14px 0 4px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 8px}
+.ex:first-of-type{border-top:0}
+.lt{font-weight:800;color:var(--pri);padding-top:6px}
+.box{margin:8px 0 6px}
+.fld{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fld label{font-family:"Cambria Math","Times New Roman",serif;font-size:19px;font-style:italic}
+input.ans{font:500 18px/1 inherit;font-family:inherit;height:48px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);width:170px}
+input.ans.sm{width:110px}
+input.ans:focus{border-color:var(--pri);outline:none;box-shadow:0 0 0 3px var(--soft)}
+input.ans:disabled{opacity:.75}
+.fld.inv input.ans{border-color:var(--bad)}
+.err{display:none;color:var(--bad);font-size:13px;width:100%}
+.fld.inv .err{display:block}
+.unit{color:var(--mute);font-size:17px}
+.opt{appearance:none;min-height:48px;min-width:64px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);font:600 16px/1.1 inherit;font-family:inherit;cursor:pointer;touch-action:manipulation}
+.opt[aria-pressed=true]{background:var(--soft);border-color:var(--pri);color:var(--pri)}
+.opt.big{min-width:72px;font-size:20px}
+.opt:disabled{cursor:default}
+.fb{border-radius:12px;padding:12px 14px;margin:10px 0 4px}
+.fb.ok{background:var(--okbg)}
+.fb.bad{background:var(--badbg)}
+.fb b.h{display:block;margin-bottom:2px}
+.fb.ok b.h{color:var(--ok)}.fb.bad b.h{color:var(--bad)}
+.fb p{margin:2px 0}
+details.sol{margin-top:8px}
+details.sol summary{cursor:pointer;font-weight:600;color:var(--pri);min-height:36px;display:flex;align-items:center}
+ol.st{margin:6px 0 0;padding-left:22px}
+ol.st li{margin:3px 0}
+.fig{display:block;width:100%;max-width:250px;height:auto;margin:6px 0}
+.figs{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.hintbox{background:var(--hint);color:var(--hintink);border-radius:12px;padding:10px 14px;margin:10px 0}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:5px;background:var(--ok)}
+.bar>i.lo{background:var(--bad)}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.trow:first-child{border-top:0}
+.trow .bar{grid-column:1/-1}
+.trow b{font-weight:600}
+.pct{font-variant-numeric:tabular-nums;font-weight:700}
+.pct.lo{color:var(--bad)}.pct.hi{color:var(--ok)}
+.dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.dots i{width:11px;height:11px;border-radius:50%;background:var(--pri)}
+.dots i.x{background:var(--bad)}
+.plan{list-style:none;margin:10px 0 14px;padding:0}
+.plan li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.plan li:first-child{border-top:0}
+.plan .n{font-weight:800;color:var(--pri)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px;cursor:pointer;border-top:1px solid var(--line)}
+.sw input{appearance:none;flex:none;width:50px;height:30px;border-radius:15px;background:var(--line);position:relative;cursor:pointer;transition:background .15s;margin:0}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .15s}
+.sw input:checked{background:var(--pri)}
+.sw input:checked::after{left:23px}
+.sw span small{display:block;color:var(--mute);font-size:14px}
+.bot{position:sticky;bottom:0;z-index:15;background:var(--card);border-top:1px solid var(--line);margin:0 calc(-1*max(16px,env(safe-area-inset-left)));padding:10px max(16px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px}
+.bot .info{flex:1;font-size:14px;line-height:1.3}
+.bot .l1{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.bot .l1 b{font-size:16px}
+.bot .bar{height:6px;margin-top:5px}
+.bot .bar>i{background:var(--pri)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700}
+.timer.lo{color:var(--bad)}
+.score{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.score .big{font-size:56px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.score .big small{font-size:28px;color:var(--mute);font-weight:700}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;scrollbar-width:thin}
+.chip{flex:none;appearance:none;min-height:44px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px/1 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:var(--onpri)}
+.kicker{font-size:14px;font-weight:600;color:var(--pri);margin:0 0 4px}
+.sess{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute);margin:0 0 10px;flex-wrap:wrap}
+.sess b{color:var(--ink)}
+details.th{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 10px}
+details.th>summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;padding:12px 16px;min-height:56px;font-weight:700;font-size:17px}
+details.th>summary::-webkit-details-marker{display:none}
+details.th>summary::after{content:"+";margin-left:auto;font-size:24px;font-weight:400;color:var(--pri)}
+details.th[open]>summary::after{content:"−"}
+details.th .in{padding:0 16px 16px}
+.exm{background:var(--soft);border-radius:12px;padding:10px 14px;margin:10px 0}
+.exm>b{display:block;font-size:14px;color:var(--pri);margin-bottom:2px}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(5,6,20,.55);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.modal .card{max-width:420px;width:100%;margin:0;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.banner{background:var(--badbg);color:var(--bad);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-weight:600}
+.empty{text-align:center;padding:26px 10px}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.hist li:first-child{border-top:0}
+.msg{color:var(--bad);font-size:14px;min-height:0;margin:6px 0 0}
+@media (max-width:420px){.ex{grid-template-columns:24px minmax(0,1fr)}.score .big{font-size:48px}input.ans{width:150px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div>
+<h1>Teză la matematică</h1>
+<p>Clasa a XII-a · test, antrenament și teorie</p>
+</div></header>
+<nav><div role="tablist" aria-label="Secțiuni">
+<button role="tab" id="tab-test" data-go="test" aria-selected="true">Test</button>
+<button role="tab" id="tab-antrenament" data-go="antrenament" aria-selected="false">Antrenament</button>
+<button role="tab" id="tab-teorie" data-go="teorie" aria-selected="false">Teorie</button>
+<button role="tab" id="tab-progres" data-go="progres" aria-selected="false">Progres</button>
+</div></nav>
+<main>
+<section id="v-test" aria-labelledby="tab-test"></section>
+<section id="v-antrenament" aria-labelledby="tab-antrenament" hidden></section>
+<section id="v-teorie" aria-labelledby="tab-teorie" hidden></section>
+<section id="v-progres" aria-labelledby="tab-progres" hidden></section>
+</main>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="m-t"><div class="card">
+<h3 id="m-t"></h3><p id="m-b" class="mute"></p>
+<div class="row" style="justify-content:flex-end"><button class="btn" id="m-no"></button><button class="btn p" id="m-yes"></button></div>
+</div></div>
+<script id="app">
+(()=>{
+'use strict';
+/* ================= utilitare ================= */
+const MINUS='−';
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const sgn=()=>Math.random()<.5?-1:1;
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const SUB={'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉'};
+const sub=n=>String(n).split('').map(c=>SUB[c]||c).join('');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function fmt(x){if(!isFinite(x))return 'NaN';let r=Math.round(x*1e4)/1e4;if(r===0)r=0;return (r<0?MINUS:'')+String(Math.abs(r)).replace('.',',');}
+const par=x=>x<0?'('+fmt(x)+')':fmt(x);
+function red(p,q){if(q<0){p=-p;q=-q;}const g=gcd(p,q)||1;return [p/g,q/g];}
+function fr(p,q){[p,q]=red(p,q);return q===1?fmt(p):(p<0?MINUS:'')+Math.abs(p)+'/'+q;}
+function frH(p,q){[p,q]=red(p,q);return q===1?fmt(p):(p<0?MINUS:'')+F(Math.abs(p),q);}
+function terminates(q){while(q%2===0)q/=2;while(q%5===0)q/=5;return q===1;}
+function frAns(p,q){[p,q]=red(p,q);return {v:p/q,d:fr(p,q),alt:q>1&&terminates(q)?fmt(p/q):''};}
+function poly(ts,v='x'){let s='';for(const [c,p] of ts){if(!c)continue;const a=Math.abs(c);const body=p===0?String(a):(a===1?'':a)+v+(p===2?'²':p===3?'³':'');if(!s)s=(c<0?MINUS:'')+body;else s+=(c<0?' '+MINUS+' ':' + ')+body;}return s||'0';}
+const lin=c=>poly([[1,1],[c,0]]);
+const F=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const LIM=t=>`<span class="lim">lim<span>x→${t}</span></span>`;
+const mx=s=>`<span class="mx">${s}</span>`;
+function de(n,w){const r=n%100;return n+((r===0&&n>0)||r>=20?' de ':' ')+w;}
+
+/* ================= teme ================= */
+const TOPICS=[
+{id:'lim',name:'Limite 0/0',title:'Limite – completați caseta cu un număr real',intro:'Calculați limita.'},
+{id:'pa',name:'Progresie aritmetică',title:'Progresia aritmetică – probleme',intro:'Rezolvați problema (răspunsul este un număr natural).'},
+{id:'cont',name:'Continuitate',title:'Continuitatea funcțiilor – studiați continuitatea',intro:'Studiați continuitatea funcției f : ℝ → ℝ.'},
+{id:'pg',name:'Progresie geometrică (A/F)',title:'Progresia geometrică – stabiliți valoarea de adevăr',intro:'Stabiliți valoarea de adevăr: A (adevărat) sau F (fals).'},
+{id:'der',name:'Inecuații cu derivate',title:'Inecuații cu derivate',intro:'Determinați cea mai mică soluție a inecuației:'},
+{id:'trig',name:'Limite trigonometrice',title:'Calculați limitele',intro:'Calculați limita.'},
+{id:'asim',name:'Asimptotă oblică',title:'Determinarea parametrilor pentru asimptota oblică',intro:'Determinați numerele reale a și b, știind asimptota oblică a graficului funcției f.'},
+{id:'cub',name:'Cubul',title:'Geometrie în spațiu – cubul',intro:'Se dă cubul ABCDA₁B₁C₁D₁. Determinați măsura unghiului indicat, în grade.'},
+{id:'ase',name:'Asemănarea triunghiurilor',title:'Asemănarea triunghiurilor',intro:'În triunghiul ABC, dreapta MN ∥ AC, unde M ∈ AB și N ∈ BC. Determinați lungimea segmentului MN.'}
+];
+const TI=Object.fromEntries(TOPICS.map((t,i)=>[t.id,Object.assign(t,{n:i+1})]));
+
+/* ================= generatoare ================= */
+const G={},V={};
+
+/* 1. Limite 0/0 */
+G.lim=()=>{
+  const v=R(0,2);
+  if(v<2){
+    const c=R(1,6)*sgn(),s=c*c,ans=v===0?2*c:-2*c;
+    const num=v===0?`x² ${MINUS} ${s}`:`${s} ${MINUS} x²`,den=lin(-c);
+    const f=`(${lin(-c)})(${lin(c)})`;
+    return {type:'num',q:mx(`${LIM(fmt(c))} ${F(num,den)}`),ans:{v:ans,d:fmt(ans)},p:{v,c},
+      hint:v===0?`Folosește a² − b² = (a − b)(a + b), apoi simplifică prin (${den}).`:`Scrie ${s} − x² = −(x² − ${s}) și descompune în factori.`,
+      sol:[`Pentru x = ${fmt(c)} numărătorul și numitorul sunt 0 ⇒ nedeterminare 0/0.`,
+        v===0?`Descompunem: ${mx(`x² ${MINUS} ${s} = ${f}`)}.`:`Descompunem: ${mx(`${s} ${MINUS} x² = ${MINUS}${f}`)}.`,
+        `Simplificăm prin (${den}): limita devine ${mx(`${LIM(fmt(c))} ${v?MINUS:''}(${lin(c)})`)}.`,
+        `Înlocuim x = ${fmt(c)}: ${v?MINUS+'(':''}${fmt(c)} + ${par(c)}${v?')':''} = <b>${fmt(ans)}</b>.`]};
+  }
+  let r,s;do{r=R(1,6)*sgn();s=R(-6,6);}while(s===r);
+  const P=-(r+s),Q=r*s,ans=r-s,num=poly([[1,2],[P,1],[Q,0]]);
+  const fs=s===0?'x':`(${lin(-s)})`;
+  return {type:'num',q:mx(`${LIM(fmt(r))} ${F(num,lin(-r))}`),ans:{v:ans,d:fmt(ans)},p:{v:2,r,P,Q},
+    hint:`Numărătorul se anulează în x = ${fmt(r)}, deci se divide la (${lin(-r)}).`,
+    sol:[`Pentru x = ${fmt(r)} numărătorul și numitorul sunt 0 ⇒ 0/0, deci x = ${fmt(r)} este rădăcină a numărătorului.`,
+      `Descompunem: ${mx(`${num} = (${lin(-r)})·${fs}`)}.`,
+      `Simplificăm prin (${lin(-r)}): limita devine ${mx(`${LIM(fmt(r))} ${fs}`)}.`,
+      `Înlocuim x = ${fmt(r)}: ${s===0?fmt(r):`${fmt(r)} ${s<0?'+':MINUS} ${Math.abs(s)}`} = <b>${fmt(ans)}</b>.`]};
+};
+V.lim=e=>{const p=e.p;let c,N;
+  if(p.v===0){c=p.c;N=x=>x*x-c*c;}else if(p.v===1){c=p.c;N=x=>c*c-x*x;}else{c=p.r;N=x=>x*x+p.P*x+p.Q;}
+  if(c===0||Math.abs(N(c))>1e-9)return false;
+  const h=1e-6,L=(N(c+h)/h+N(c-h)/(-h))/2;return Math.abs(L-e.ans.v)<1e-4;};
+
+/* 2. Progresie aritmetică */
+const PA=[
+ {d:1,u:'ore',a:[12,30,1],r:[1,4,1],t:(a,r,S)=>`Un biciclist parcurge în prima oră ${a} km, iar în fiecare oră următoare cu ${r} km mai puțin decât în precedenta. În câte ore va parcurge ${S} km?`},
+ {d:1,u:'ore',a:[400,900,50],r:[25,100,25],t:(a,r,S)=>`Un alpinist urcă în prima oră ${a} m, iar în fiecare oră următoare cu ${r} m mai puțin decât în precedenta. În câte ore va urca ${S} m?`},
+ {d:1,u:'minute',a:[40,80,2],r:[2,6,1],t:(a,r,S)=>`Un înotător parcurge în primul minut ${a} m, iar în fiecare minut următor cu ${r} m mai puțin decât în precedentul. În câte minute va parcurge ${S} m?`},
+ {d:0,u:'zile',a:[5,20,1],r:[1,6,1],t:(a,r,S)=>`O persoană citește în prima zi ${de(a,'pagini')}, iar în fiecare zi următoare citește cu ${r===1?'o pagină':r+' pagini'} mai mult decât în ziua precedentă. În câte zile va citi ${de(S,'pagini')}?`},
+ {d:0,u:'ore',a:[10,60,5],r:[2,10,1],t:(a,r,S)=>`Un automobil parcurge în prima oră ${a} km, iar în fiecare oră următoare distanța crește cu ${r} km. Determinați numărul de ore necesare pentru a parcurge ${S} km.`},
+ {d:0,u:'luni',a:[20,100,10],r:[5,30,5],t:(a,r,S)=>`Un elev economisește în prima lună ${de(a,'lei')}, iar în fiecare lună următoare cu ${de(r,'lei')} mai mult decât în luna precedentă. În câte luni va economisi ${de(S,'lei')}?`},
+ {d:0,u:'rânduri',a:[8,20,1],r:[1,3,1],t:(a,r,S)=>`Într-o sală, pe primul rând sunt ${de(a,'locuri')}, iar pe fiecare rând următor cu ${r===1?'un loc':r+' locuri'} mai mult. Câte rânduri are sala, dacă în total sunt ${de(S,'locuri')}?`},
+ {d:0,u:'zile',a:[5,20,1],r:[1,5,1],t:(a,r,S)=>`Un muncitor confecționează în prima zi ${de(a,'piese')}, iar în fiecare zi următoare cu ${r===1?'o piesă':r+' piese'} mai mult. În câte zile va confecționa ${de(S,'piese')}?`}
+];
+const step=([lo,hi,st])=>lo+st*R(0,Math.floor((hi-lo)/st));
+G.pa=()=>{
+  for(;;){
+    const T=pick(PA),a=step(T.a),rr=step(T.r),r=T.d?-rr:rr,n=T.d?R(3,12):R(4,15);
+    if(a+(n-1)*r<=0)continue;
+    const S=n*(2*a+(n-1)*r)/2;if(!Number.isInteger(S))continue;
+    let A=r,B=2*a-r,C=-2*S;if(A<0){A=-A;B=-B;C=-C;}
+    const g=gcd(gcd(A,B),C);A/=g;B/=g;C/=g;
+    const D=B*B-4*A*C,sq=Math.round(Math.sqrt(D));if(sq*sq!==D)continue;
+    const n2num=-B-n*A,n2=n2num/A; // a doua rădăcină
+    let why;
+    if(!T.d){if(n2>=0)continue;why=`n₂ = ${fr(n2num,A)} < 0 nu convine (n trebuie să fie natural).`;}
+    else{
+      if(n2<n+.5)continue;
+      if(Number.isInteger(n2)){const an2=a+(n2-1)*r;if(an2>=0)continue;
+        why=`Alegem n = ${n}: pentru n = ${n2} am avea a${sub(n2)} = ${fmt(an2)} &lt; 0 (imposibil), iar suma ${S} este atinsă deja după ${n} ${T.u}.`;}
+      else why=`n₂ = ${fr(n2num,A)} nu este număr natural, deci n = ${n}.`;
+    }
+    return {type:'num',q:T.t(a,rr,S),ans:{v:n,d:String(n)},p:{a,r,S},unit:T.u,
+      hint:`a₁ = ${a}, r = ${fmt(r)}. Rezolvă în ℕ* ecuația n/2·[2a₁ + (n − 1)r] = ${S}.`,
+      sol:[`Avem o progresie aritmetică: a₁ = ${a}, r = ${fmt(r)}, Sₙ = ${S}.`,
+        `Sₙ = ${F('n','2')}·[2a₁ + (n − 1)r] ⇒ ${F('n','2')}·[${2*a} + (n − 1)·${par(r)}] = ${S}.`,
+        `⇒ ${poly([[A,2],[B,1],[C,0]],'n')} = 0, Δ = ${D} ⇒ n₁ = ${n}, n₂ = ${fr(n2num,A)}.`,
+        why,`Răspuns: <b>${n} ${T.u}</b>.`]};
+  }
+};
+V.pa=e=>{const {a,r,S}=e.p;let s=0;for(let k=1;k<=200;k++){const t=a+(k-1)*r;if(t<=0)return false;s+=t;if(s===S)return k===e.ans.v;if(s>S)return false;}return false;};
+
+/* 3. Continuitate */
+function pf(pc){return pc.t==='lin'?poly([[pc.m,1],[pc.k,0]]):pc.t==='quad'?poly([[1,2],[pc.p,1],[pc.k,0]]):F(poly([[1,2],[-pc.a*pc.a,0]]),lin(-pc.a));}
+function pv(pc,x){return pc.t==='lin'?pc.m*x+pc.k:pc.t==='quad'?x*x+pc.p*x+pc.k:x+pc.a;}
+function praw(pc,x){return pc.t==='rat'?(x*x-pc.a*pc.a)/(x-pc.a):pv(pc,x);}
+function subst(pc,a){
+  const tail=k=>k?` ${k<0?MINUS:'+'} ${Math.abs(k)}`:'';
+  if(pc.t==='lin'){const m=pc.m;const h=m===1?par(a):m===-1?MINUS+par(a):fmt(m)+'·'+par(a);return h+tail(pc.k);}
+  if(pc.t==='quad'){const p=pc.p;let s=par(a)+'²';if(p)s+=` ${p<0?MINUS:'+'} ${Math.abs(p)===1?'':Math.abs(p)+'·'}${par(a)}`;return s+tail(pc.k);}
+  return `${fmt(a)} + ${par(a)}`;
+}
+G.cont=()=>{
+  for(;;){
+    const cont=Math.random()<.5,useRat=Math.random()<.35,a=useRat?R(1,3)*sgn():R(-3,3);
+    const rs=useRat?pick(['L','R']):null,lc=rs==='L'?false:rs==='R'?true:Math.random()<.5;
+    const mk=()=>Math.random()<.55?{t:'lin',m:R(1,4)*sgn(),k:R(-6,6)}:{t:'quad',p:R(-3,3),k:R(-6,6)};
+    const L=rs==='L'?{t:'rat',a}:mk(),Rp=rs==='R'?{t:'rat',a}:mk();
+    const free=rs==='R'?L:Rp,fixed=free===L?Rp:L;
+    const target=pv(fixed,a)+(cont?0:R(1,4)*sgn());
+    free.k=0;free.k=target-pv(free,a);
+    if(Math.abs(free.k)>12)continue;
+    if(JSON.stringify(L)===JSON.stringify(Rp))continue;
+    const lv=pv(L,a),rv=pv(Rp,a),fa=lc?lv:rv,A=fmt(a);
+    const cl=`x ${lc?'≤':'&lt;'} ${A}`,cr=`x ${lc?'&gt;':'≥'} ${A}`;
+    const q=mx(`f(x) = <span class="pw"><b>{</b><span><span>${pf(L)}, <i>dacă</i> ${cl}</span><span>${pf(Rp)}, <i>dacă</i> ${cr}</span></span></span>`);
+    const lline=(pc,left,v)=>{const side=left?'l<sub>s</sub>':'l<sub>d</sub>',to=LIM(A+(left?'⁻':'⁺'));
+      return pc.t==='rat'?`${side} = ${mx(`${to} ${pf(pc)} = ${to} (${lin(a)})`)} = ${subst(pc,a)} = ${fmt(v)}`:`${side} = ${mx(`${to} (${pf(pc)})`)} = ${subst(pc,a)} = ${fmt(v)}`;};
+    return {type:'cont',q,ans:cont?{k:'cont'}:{k:'disc',x:a},p:{L,R:Rp,a,lc},
+      hint:`Calculează limita la stânga, limita la dreapta și f(${A}), apoi compară-le.`,
+      sol:[`Pe fiecare interval f este o funcție elementară, deci continuă. Rămâne de studiat punctul x = ${A}.`,
+        lline(L,true,lv)+'.',lline(Rp,false,rv)+'.',
+        `f(${A}) = ${fmt(fa)} (x = ${A} aparține ramurii ${lc?'de sus':'de jos'}).`,
+        cont?`l<sub>s</sub> = l<sub>d</sub> = f(${A}) = ${fmt(fa)} ⇒ <b>f este continuă pe ℝ</b>.`:`l<sub>s</sub> = ${fmt(lv)} ≠ l<sub>d</sub> = ${fmt(rv)} ⇒ <b>f este discontinuă în x = ${A}</b>.`]};
+  }
+};
+V.cont=e=>{const {L,R:Rp,a,lc}=e.p,h=1e-7;const closed=lc?L:Rp;if(closed.t==='rat')return false;
+  const l=praw(L,a-h),r=praw(Rp,a+h),f=praw(closed,a);const c=Math.abs(l-r)<1e-4&&Math.abs(l-f)<1e-4;
+  return c?e.ans.k==='cont':(e.ans.k==='disc'&&e.ans.x===a);};
+
+/* 4. Progresie geometrică cu logaritmi */
+G.pg=()=>{
+  const k=pick([2,3,5,7]),m=pick([2,3,5]),maxE={2:6,3:5,5:4}[m],tru=Math.random()<.5;
+  let e1,e2,e3;
+  for(;;){e1=R(1,maxE);e3=R(1,maxE);if(e1===e3)continue;const s=e1+e3;
+    if(tru){if(s%2)continue;e2=s/2;}else{e2=s%2?(Math.random()<.5?(s-1)/2:(s+1)/2):s/2+pick([-1,1]);if(e2<1)continue;}break;}
+  const midLog=e2<=maxE&&Math.random()<.35;
+  const L=e=>`${k}<sup>log${sub(m)} ${m**e}</sup>`,P=e=>`${k}<sup>${e}</sup>`;
+  const val=e=>k**e<=20000?` = ${k**e}`:'';
+  const t2=midLog?L(e2):P(e2);
+  const ev=e=>`log${sub(m)} ${m**e} = ${e} ⇒ ${L(e)} = ${P(e)}${val(e)}`;
+  return {type:'tf',q:`Numerele ${mx(L(e1))}, ${mx(t2)}, ${mx(L(e3))}, în această ordine, formează o progresie geometrică.`,
+    ans:{v:tru},p:{k,m,X:m**e1,Y:m**e3,e2,midLog},
+    hint:`log${sub(m)} (${m}<sup>n</sup>) = n, deci ${k}<sup>log${sub(m)} ${m}ⁿ</sup> = ${k}ⁿ. Verifică apoi b² = a·c.`,
+    sol:[`a: ${mx(ev(e1))}; c: ${mx(ev(e3))}.`,
+      midLog?`b: ${mx(ev(e2))}.`:`b = ${mx(P(e2)+val(e2))}.`,
+      `Condiția de progresie geometrică: b² = a·c. Aici b² = ${mx(P(2*e2))}, a·c = ${mx(`${P(e1)}·${P(e3)} = ${P(e1+e3)}`)}.`,
+      tru?`${2*e2} = ${e1+e3} ⇒ egalitatea are loc ⇒ <b>A (adevărat)</b>.`:`${2*e2} ≠ ${e1+e3} ⇒ b² ≠ a·c ⇒ <b>F (fals)</b>.`]};
+};
+V.pg=e=>{const {k,m,X,Y,e2}=e.p;const a=k**(Math.log(X)/Math.log(m)),c=k**(Math.log(Y)/Math.log(m)),b=k**e2;
+  const t=Math.abs(b*b-a*c)/(b*b)<1e-9;return t===e.ans.v;};
+
+/* 5. Inecuații cu derivate */
+G.der=()=>{
+  const a=pick([1,2,3,4,5,6,8]),b=R(1,9),v=Math.random()<.8?0:1,ln=(b===1?'':b+' ')+'ln x',ax=(a===1?'':a)+'x';
+  const f=v===0?`${MINUS}${ax} + ${ln}`:`${ax} ${MINUS} ${ln}`,ineq=v===0?'f′(x) ≤ 0':'f′(x) ≥ 0',ans=frAns(b,a);
+  return {type:'num',q:`${mx(ineq)}, unde ${mx('f(x) = '+f)}`,ans,p:{a,b,v},
+    hint:`(ln x)′ = 1/x și (${ax})′ = ${a}. Nu uita: domeniul este x &gt; 0.`,
+    sol:[`D(f) = (0; +∞).`,
+      v===0?`f′(x) = ${mx(`${MINUS}${a} + ${F(b,'x')} = ${F(`${b} ${MINUS} ${ax}`,'x')}`)}.`:`f′(x) = ${mx(`${a} ${MINUS} ${F(b,'x')} = ${F(`${ax} ${MINUS} ${b}`,'x')}`)}.`,
+      v===0?`f′(x) ≤ 0 ⇔ ${b} ${MINUS} ${ax} ≤ 0 (numitorul x &gt; 0) ⇔ x ≥ ${fr(b,a)}.`:`f′(x) ≥ 0 ⇔ ${ax} ${MINUS} ${b} ≥ 0 (numitorul x &gt; 0) ⇔ x ≥ ${fr(b,a)}.`,
+      `S = [${fr(b,a)}; +∞) ⇒ cea mai mică soluție este <b>x = ${fr(b,a)}</b>${ans.alt?' = '+ans.alt:''}.`]};
+};
+V.der=e=>{const {a,b,v}=e.p;const f=x=>v===0?-a*x+b*Math.log(x):a*x-b*Math.log(x),h=1e-6;
+  const fp=x=>(f(x+h)-f(x-h))/(2*h),ok=x=>v===0?fp(x)<=0:fp(x)>=0;
+  let lo=1e-3,hi=50;if(ok(lo)||!ok(hi))return false;for(let i=0;i<70;i++){const mid=(lo+hi)/2;if(ok(mid))hi=mid;else lo=mid;}
+  return Math.abs(hi-e.ans.v)<1e-4;};
+
+/* 6. Limite trigonometrice */
+G.trig=()=>{
+  for(;;){
+    const a=R(1,7),b=R(1,7);if(a===b)continue;const k=R(1,7),v=pick([0,0,0,1,2]);
+    const N=b*b-a*a,Dk=v===0?k*k:v===1?1:k,D=2*Dk;if(red(N,D)[1]>8)continue;
+    const cs=t=>t===1?'cos x':`cos ${t}x`;
+    const den=v===0?(k===1?'sin² x':`sin² ${k}x`):v===1?'x²':(k===1?'x·sin x':`x·sin ${k}x`);
+    const dl=v===0?`${den} ~ ${k===1?'x²':`(${k}x)² = ${k*k}x²`}`:v===1?'Numitorul este x².':`${den} ~ ${k===1?'x·x = x²':`x·${k}x = ${k}x²`}`;
+    const ans=frAns(N,D);
+    return {type:'num',q:mx(`${LIM('0')} ${F(`${cs(a)} ${MINUS} ${cs(b)}`,den)}`),ans,p:{a,b,k,v},
+      hint:'Pentru t → 0: 1 − cos t ~ t²/2 și sin t ~ t.',
+      sol:[`Pentru x → 0 folosim: 1 ${MINUS} cos t ~ ${mx(F('t²','2'))} și sin t ~ t.`,
+        `${cs(a)} ${MINUS} ${cs(b)} = (1 ${MINUS} ${cs(b)}) ${MINUS} (1 ${MINUS} ${cs(a)}) ~ ${mx(F(`${b*b}x² ${MINUS} ${a*a}x²`,'2'))} = ${mx(frH(N,2))}x².`,
+        v===1?dl:`${dl}.`,
+        `Limita = ${mx(frH(N,2))}${Dk===1?'':' : '+Dk} = <b>${fr(N,D)}</b>${ans.alt?' = '+ans.alt:''}.`]};
+  }
+};
+V.trig=e=>{const {a,b,k,v}=e.p,x=1e-3;const n=Math.cos(a*x)-Math.cos(b*x);const d=v===0?Math.sin(k*x)**2:v===1?x*x:x*Math.sin(k*x);
+  return Math.abs(n/d-e.ans.v)<1e-3*(1+Math.abs(e.ans.v));};
+
+/* 7. Asimptotă oblică */
+G.asim=()=>{
+  for(;;){
+    const a=R(1,4)*sgn(),b=R(-6,6),c=R(1,9)*sgn(),p=R(-3,3),q=R(-6,6);
+    if(p===0&&q===0)continue;
+    const n=b-a*p,m=a,r1=-(a*q+n*p),r0=c-n*q;if(r1===0&&r0===0)continue;
+    const den=poly([[1,2],[p,1],[q,0]]);
+    return {type:'asym',q:`${mx(`f(x) = ${F(`<i>a</i>x³ + <i>b</i>x² ${c<0?MINUS:'+'} ${Math.abs(c)}`,den)}`)}; asimptota oblică: ${mx('y = '+poly([[m,1],[n,0]]))}.`,
+      ans:{a:m,b},p:{c,p,q,m,n},
+      hint:'Pentru asimptota y = mx + n: m = lim f(x)/x și n = lim [f(x) − mx], x → ∞.',
+      sol:[`m = ${mx(`${LIM('∞')} ${F('f(x)','x')} = ${LIM('∞')} ${F('<i>a</i>x³ + …','x³ + …')}`)} = a ⇒ <b>a = ${fmt(m)}</b>.`,
+        `n = ${mx(`${LIM('∞')} [f(x) ${MINUS} ax] = ${LIM('∞')} ${F(`(b ${MINUS} a·p)x² ${MINUS} a·q·x + c`,'x² + px + q')}`)} = b ${MINUS} a·p, unde p = ${fmt(p)}.`,
+        `b ${MINUS} ${par(m)}·${par(p)} = ${fmt(n)} ⇒ b = ${fmt(n)} + ${par(m*p)} ⇒ <b>b = ${fmt(b)}</b>.`]};
+  }
+};
+V.asim=e=>{const {c,p,q,m,n}=e.p,{a,b}=e.ans;const f=x=>(a*x**3+b*x*x+c)/(x*x+p*x+q);
+  return [1e4,-1e4,1e5].every(X=>Math.abs(f(X)-(m*X+n))<2e-2)&&Number.isInteger(a)&&Number.isInteger(b);};
+
+/* 8. Cubul */
+const CV={A:[0,0,0],B:[1,0,0],C:[1,1,0],D:[0,1,0],A1:[0,0,1],B1:[1,0,1],C1:[1,1,1],D1:[0,1,1]};
+const VN=k=>k.length>1?k[0]+'₁':k;
+const d2=(u,v)=>u.reduce((s,x,i)=>s+(x-v[i])**2,0);
+const LEN={1:['a','muchie'],2:['a√2','diagonala unei fețe'],3:['a√3','diagonala cubului']};
+function cosStr(N,P){if(N===0)return '0';const s=Math.round(Math.sqrt(P));if(s*s===P)return fr(N,2*s);
+  const g=gcd(N,2*P),nu=N/g,de2=2*P/g;return (nu<0?MINUS:'')+(Math.abs(nu)===1?'':Math.abs(nu))+'√'+P+(de2===1?'':'/'+de2);}
+G.cub=()=>{
+  for(;;){
+    const [P,Q,Rk]=shuffle(Object.keys(CV)).slice(0,3);
+    const u=CV[P].map((x,i)=>x-CV[Q][i]),w=CV[Rk].map((x,i)=>x-CV[Q][i]);
+    const cr=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];if(cr.every(x=>x===0))continue;
+    const dot=u.reduce((s,x,i)=>s+x*w[i],0),qp=d2(CV[Q],CV[P]),qr=d2(CV[Q],CV[Rk]),pr=d2(CV[P],CV[Rk]);
+    const ang=Math.acos(dot/Math.sqrt(qp*qr))*180/Math.PI,r1=Math.round(ang*10)/10,exact=Math.abs(ang-Math.round(ang))<1e-9;
+    const p=VN(P),q=VN(Q),r=VN(Rk),nm=`∠${p}${q}${r}`,tri=`${p}${q}${r}`;
+    let cls;
+    if(qp===2&&qr===2&&pr===2)cls=`Triunghiul ${tri} este echilateral (toate laturile sunt diagonale ale fețelor).`;
+    else{const iso=qp===qr||qp===pr||qr===pr;const at=pr===qp+qr?q:qr===qp+pr?p:r;cls=`Triunghiul ${tri} este ${iso?'isoscel și ':''}dreptunghic în ${at}.`;}
+    const ca=n=>n===1?'a²':n+'a²',cosv=cosStr(qp+qr-pr,qp*qr);
+    const sol=[`Fie a muchia cubului: ${q}${p} = ${LEN[qp][0]} (${LEN[qp][1]}), ${q}${r} = ${LEN[qr][0]} (${LEN[qr][1]}), ${p}${r} = ${LEN[pr][0]} (${LEN[pr][1]}).`,cls];
+    if(ang>89.99&&ang<90.01)sol.push(`Unghiul din vârful ${q} este drept ⇒ <b>${nm} = 90°</b>.`);
+    else{sol.push(`cos ${nm} = ${mx(F(`${q}${p}² + ${q}${r}² ${MINUS} ${p}${r}²`,`2·${q}${p}·${q}${r}`))} = ${mx(F(`${ca(qp)} + ${ca(qr)} ${MINUS} ${ca(pr)}`,`2·${LEN[qp][0]}·${LEN[qr][0]}`))} = ${cosv}.`);
+      sol.push(exact?`⇒ <b>${nm} = ${Math.round(ang)}°</b>.`:`⇒ ${nm} = arccos(${cosv}) ≈ <b>${fmt(r1)}°</b>.`);}
+    return {type:'angle',q:mx(nm),ans:{v:ang,d:fmt(exact?Math.round(ang):r1)},p:{P,Q,R:Rk},fig:{k:'cube'},solFig:{k:'cube',hl:[P,Q,Rk]},
+      hint:`Află laturile triunghiului ${tri}: muchie (a), diagonală de față (a√2) sau diagonala cubului (a√3). Apoi teorema cosinusului.`,sol};
+  }
+};
+V.cub=e=>{const {P,Q,R:Rk}=e.p;const a=Math.sqrt(d2(CV[Q],CV[P])),b=Math.sqrt(d2(CV[Q],CV[Rk])),c=Math.sqrt(d2(CV[P],CV[Rk]));
+  const ang=Math.acos((a*a+b*b-c*c)/(2*a*b))*180/Math.PI;return Math.abs(ang-e.ans.v)<1e-6&&Math.abs(parseNum(e.ans.d)-ang)<=0.05+1e-9;};
+
+/* 9. Asemănarea triunghiurilor */
+G.ase=()=>{
+  for(;;){
+    const v=R(0,3);let tn,td,txt,stp,x,y,pp,qq;
+    const K=n=>n===1?'k':n+'k';
+    if(v<3){do{pp=R(1,7);qq=R(1,8);}while(gcd(pp,qq)!==1||pp===qq||(v===2&&pp>=qq));
+      if(v===0){tn=pp;td=pp+qq;txt=`MB : MA = ${pp} : ${qq}`;stp=`MB = ${K(pp)}, MA = ${K(qq)} ⇒ BA = ${K(pp+qq)} ⇒ ${mx(F('BM','BA'))} = ${mx(F(pp,pp+qq))}.`;}
+      else if(v===1){tn=qq;td=pp+qq;txt=`AM : MB = ${pp} : ${qq}`;stp=`AM = ${K(pp)}, MB = ${K(qq)} ⇒ BA = ${K(pp+qq)} ⇒ ${mx(F('BM','BA'))} = ${mx(F(qq,pp+qq))}.`;}
+      else{tn=qq-pp;td=qq;txt=`AM : AB = ${pp} : ${qq}`;stp=`AM = ${K(pp)}, AB = ${K(qq)} ⇒ BM = ${K(qq-pp)} ⇒ ${mx(F('BM','BA'))} = ${mx(F(qq-pp,qq))}.`;}
+    }else{x=R(2,12);y=R(2,12);tn=y;td=x+y;txt=`AM = ${x} cm, MB = ${y} cm`;stp=`BA = AM + MB = ${x+y} cm ⇒ ${mx(F('BM','BA'))} = ${mx(F(y,x+y))}.`;}
+    [tn,td]=red(tn,td);
+    const L=R(6,60),MN2=2*L*tn;if(MN2%td)continue;const MN=L*tn/td;
+    if(!Number.isInteger(MN)&&Math.random()<.75)continue;
+    return {type:'num',q:`${txt}; AC = ${L} cm.`,ans:{v:MN,d:fmt(MN)},unit:'cm',p:{v,pp,qq,x,y,L},fig:{k:'tri',t:.42},solFig:{k:'tri',t:tn/td},
+      hint:'MN ∥ AC ⇒ ΔBMN ∼ ΔBAC, deci MN/AC = BM/BA. Atenție la ce raport se dă!',
+      sol:[`MN ∥ AC ⇒ ΔBMN ∼ ΔBAC (teorema fundamentală a asemănării).`,`${mx(F('MN','AC')+' = '+F('BM','BA'))}.`,stp,
+        `MN = AC·${mx(F('BM','BA'))} = ${L}·${mx(F(tn,td))} = <b>${fmt(MN)} cm</b>.`]};
+  }
+};
+V.ase=e=>{const {v,pp,qq,x,y,L}=e.p;const t=v===0?pp/(pp+qq):v===1?qq/(pp+qq):v===2?(qq-pp)/qq:y/(x+y);
+  const A=[0,0],C=[L,0],B=[2+Math.random()*12,4+Math.random()*12];
+  const M=[B[0]+t*(A[0]-B[0]),B[1]+t*(A[1]-B[1])],N=[B[0]+t*(C[0]-B[0]),B[1]+t*(C[1]-B[1])];
+  return Math.abs(Math.hypot(M[0]-N[0],M[1]-N[1])-e.ans.v)<1e-6;};
+
+let uidc=0;
+function gen(id){const e=G[id]();e.topic=id;e.uid=id+'-'+Date.now().toString(36)+'-'+(uidc++);return e;}
+
+/* ================= verificare răspunsuri ================= */
+function parseNum(s){
+  if(s==null)return NaN;
+  s=String(s).trim().toLowerCase().replace(/[−–—]/g,'-').replace(/\s+/g,'').replace(/^[a-z]=/,'').replace(/(°|grade|cm|ore|zile|luni|minute|rânduri|randuri)$/,'').replace(/,/g,'.').replace(/:/g,'/');
+  const N='(?:\\d+(?:\\.\\d*)?|\\.\\d+)';
+  let m=s.match(new RegExp('^([+-]?)'+N+'$'));if(m)return parseFloat(s);
+  m=s.match(new RegExp('^([+-]?)\\(?([+-]?'+N+')\\/([+-]?'+N+')\\)?$'));
+  if(m){const d=parseFloat(m[3]);if(d===0)return NaN;return (m[1]==='-'?-1:1)*parseFloat(m[2])/d;}
+  return NaN;
+}
+const blank=s=>s==null||String(s).trim()==='';
+function check(ex,raw){
+  const t=ex.type,A=ex.ans;
+  if(t==='num'||t==='angle'){if(blank(raw))return 'empty';const x=parseNum(raw);if(isNaN(x))return 'invalid';return Math.abs(x-A.v)<=(t==='angle'?0.5:0.01)+1e-9?'ok':'bad';}
+  if(t==='tf'){if(typeof raw!=='boolean')return 'empty';return raw===A.v?'ok':'bad';}
+  if(t==='cont'){if(!raw||!raw.k)return 'empty';if(raw.k==='cont')return A.k==='cont'?'ok':'bad';
+    if(blank(raw.x))return 'invalid';const x=parseNum(raw.x);if(isNaN(x))return 'invalid';return A.k==='disc'&&Math.abs(x-A.x)<=0.01?'ok':'bad';}
+  if(t==='asym'){if(!raw||(blank(raw.a)&&blank(raw.b)))return 'empty';const a=parseNum(raw.a),b=parseNum(raw.b);if(isNaN(a)||isNaN(b))return 'invalid';
+    return Math.abs(a-A.a)<=0.01&&Math.abs(b-A.b)<=0.01?'ok':'bad';}
+  return 'empty';
+}
+function answered(ex,raw){const t=ex.type;if(t==='num'||t==='angle')return !blank(raw);if(t==='tf')return typeof raw==='boolean';
+  if(t==='cont')return !!raw&&(raw.k==='cont'||(raw.k==='disc'&&!blank(raw.x)));if(t==='asym')return !!raw&&!blank(raw.a)&&!blank(raw.b);return false;}
+function ansText(ex){const A=ex.ans;switch(ex.type){
+  case 'num':return A.d+(A.alt?` (= ${A.alt})`:'')+(ex.unit?' '+ex.unit:'');
+  case 'angle':return A.d+'°';case 'tf':return A.v?'A (adevărat)':'F (fals)';
+  case 'cont':return A.k==='cont'?'continuă pe ℝ':`discontinuă în x = ${fmt(A.x)}`;
+  case 'asym':return `a = ${fmt(A.a)}, b = ${fmt(A.b)}`;}}
+function userText(ex,raw){if(!answered(ex,raw)&&!(ex.type==='asym'&&raw&&(!blank(raw.a)||!blank(raw.b))))return '—';switch(ex.type){
+  case 'num':return esc(raw);case 'angle':return esc(raw)+'°';case 'tf':return raw?'A':'F';
+  case 'cont':return raw.k==='cont'?'continuă pe ℝ':`discontinuă în x = ${esc(raw.x)}`;
+  case 'asym':return `a = ${esc(raw.a||'—')}, b = ${esc(raw.b||'—')}`;}}
+function correctRaw(e){const A=e.ans;switch(e.type){case 'num':case 'angle':return A.d;case 'tf':return A.v;
+  case 'cont':return A.k==='cont'?{k:'cont'}:{k:'disc',x:fmt(A.x)};case 'asym':return {a:fmt(A.a),b:fmt(A.b)};}}
+function wrongRaw(e){const A=e.ans;switch(e.type){case 'num':return fmt(A.v+1);case 'angle':return fmt(A.v+3);case 'tf':return !A.v;
+  case 'cont':return A.k==='cont'?{k:'disc',x:'0'}:{k:'cont'};case 'asym':return {a:fmt(A.a+1),b:fmt(A.b)};}}
+function clean(e){const A=e.ans,txt=e.q+e.sol.join(' ')+e.hint;if(/NaN|undefined|Infinity|null/.test(txt.replace(/<[^>]*>/g,'')))return false;
+  const ratOK=v=>isFinite(v)&&[1,2,3,4,5,6,7,8].some(d=>Math.abs(v*d-Math.round(v*d))<1e-9);
+  switch(e.type){case 'num':return ratOK(A.v)&&Math.abs(parseNum(A.d)-A.v)<1e-9;case 'angle':return isFinite(A.v)&&A.v>0&&A.v<180;
+    case 'tf':return typeof A.v==='boolean';case 'cont':return A.k==='cont'||Number.isInteger(A.x);case 'asym':return Number.isInteger(A.a)&&Number.isInteger(A.b)&&A.a!==0;}}
+function selfTest(N=200){
+  const out={ok:true,topics:{}};
+  for(const t of TOPICS){const fails=[];let tf=[0,0],cc=[0,0];
+    for(let i=0;i<N;i++){let e,msgs=[];
+      try{e=gen(t.id);
+        if(!V[t.id](e))msgs.push('recalcularea independentă diferă');
+        if(!clean(e))msgs.push('răspuns nefinit/necurat sau text invalid');
+        if(check(e,correctRaw(e))!=='ok')msgs.push('răspunsul corect afișat nu este acceptat');
+        if(check(e,wrongRaw(e))==='ok')msgs.push('un răspuns greșit este acceptat');
+        if(!e.sol.length||e.sol.length>5)msgs.push('rezolvare de '+e.sol.length+' rânduri');
+        if(e.type==='tf')tf[e.ans.v?0:1]++;if(e.type==='cont')cc[e.ans.k==='cont'?0:1]++;
+      }catch(err){msgs.push('excepție: '+err.message);}
+      if(msgs.length)fails.push({q:e&&e.q,ans:e&&e.ans,msgs});}
+    out.topics[t.id]={n:N,fail:fails.length,sample:fails.slice(0,3)};
+    if(t.id==='pg')out.topics[t.id].adevarat_fals=tf;if(t.id==='cont')out.topics[t.id].continua_discontinua=cc;
+    if(fails.length)out.ok=false;}
+  return out;
+}
+/* teste pentru parser */
+function parserTest(){const cases=[['0.5',.5],['0,5',.5],['1/2',.5],['-4/5',-.8],['−4/5',-.8],[' 3 ',3],['x = 2',2],['35,3°',35.3],['12 cm',12],['4/-5',-.8],['-(4/5)',-.8],['.5',.5],['abc',NaN],['1/0',NaN],['',NaN],['2/',NaN]];
+  return cases.filter(([s,v])=>{const r=parseNum(s);return isNaN(v)?!isNaN(r):Math.abs(r-v)>1e-12;});}
+
+const API={TOPICS,G,V,gen,check,parseNum,selfTest,parserTest};
+if(typeof globalThis!=='undefined')globalThis.T12=API;
+
+/* ================= desene SVG ================= */
+function cubeSVG(hl){
+  const s=96,dx=46,dy=34,ox=30,oy=24+s+dy;
+  const pt=k=>{const [x,y,z]=CV[k];return [ox+s*x+dx*y,oy-s*z-dy*y];};
+  const E=[['A','B'],['B','C'],['C','D'],['D','A'],['A1','B1'],['B1','C1'],['C1','D1'],['D1','A1'],['A','A1'],['B','B1'],['C','C1'],['D','D1']];
+  let g='';
+  if(hl){const ps=hl.map(pt);g+=`<polygon points="${ps.map(p=>p.join(',')).join(' ')}" fill="var(--pri)" fill-opacity=".14"/>`;}
+  for(const [a,b] of E){const [x1,y1]=pt(a),[x2,y2]=pt(b),h=a==='D'||b==='D';g+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${h?'var(--mute)':'var(--ink)'}" stroke-width="1.6" ${h?'stroke-dasharray="5 4"':''}/>`;}
+  if(hl){const [P,Q,Rk]=hl.map(pt);const L=(a,b,w,da)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--pri)" stroke-width="${w}" stroke-linecap="round" ${da?'stroke-dasharray="6 4"':''}/>`;
+    g+=L(Q,P,3.2)+L(Q,Rk,3.2)+L(P,Rk,1.8,true)+`<circle cx="${Q[0]}" cy="${Q[1]}" r="4.5" fill="var(--pri)"/>`;}
+  const OFF={A:[-12,12],B:[6,16],C:[14,6],D:[11,-10],A1:[-14,-7],B1:[-11,-12],C1:[11,-9],D1:[-9,-11]};
+  for(const k of Object.keys(CV)){const [x,y]=pt(k);const lx=x+OFF[k][0],ly=y+OFF[k][1],on=hl&&hl.includes(k);
+    g+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="${on?800:600}" fill="${on?'var(--pri)':'var(--ink)'}" font-family="Times New Roman,serif" font-style="italic">${k[0]}${k.length>1?'<tspan font-size="10" dy="4">1</tspan>':''}</text>`;}
+  return `<svg class="fig" viewBox="0 0 ${ox*2+s+dx} ${oy+26}" role="img" aria-label="Cubul ABCDA₁B₁C₁D₁">${g}</svg>`;
+}
+function triSVG(t){
+  const B=[125,18],A=[22,152],C=[228,152],M=[B[0]+t*(A[0]-B[0]),B[1]+t*(A[1]-B[1])],N=[B[0]+t*(C[0]-B[0]),B[1]+t*(C[1]-B[1])];
+  const lab=(p,s,dx,dy)=>`<text x="${p[0]+dx}" y="${p[1]+dy}" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="600" fill="var(--ink)" font-family="Times New Roman,serif" font-style="italic">${s}</text>`;
+  return `<svg class="fig" viewBox="0 0 250 172" role="img" aria-label="Triunghiul ABC cu MN paralelă cu AC"><polygon points="${[A,B,C].map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>
+  <line x1="${M[0]}" y1="${M[1]}" x2="${N[0]}" y2="${N[1]}" stroke="var(--pri)" stroke-width="3" stroke-linecap="round"/>
+  ${lab(A,'A',-12,8)}${lab(B,'B',0,-10)}${lab(C,'C',12,8)}${lab(M,'M',-13,-2)}${lab(N,'N',13,-2)}</svg>`;
+}
+const nb=h=>String(h).replace(/ ([=≤≥≠⇒~]|&lt;|&gt;) /g,'\u00a0$1 ');
+const figHTML=f=>!f?'':f.k==='cube'?cubeSVG(f.hl):triSVG(f.t);
+
+/* ================= stocare ================= */
+const mem={};
+const store={
+  get(k,d){try{const v=localStorage.getItem(k);if(v!=null)return JSON.parse(v);}catch(e){}return k in mem?mem[k]:d;},
+  set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},
+  del(k){delete mem[k];try{localStorage.removeItem(k);}catch(e){}}
+};
+
+if(typeof document==='undefined')return;
+
+/* ================= stare aplicație ================= */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const S={stats:store.get('t12.stats',{}),hist:store.get('t12.hist',[]),test:store.get('t12.test',null),opts:store.get('t12.opts',{timer:true,adapt:true}),
+  pr:{topic:null,ex:null,val:null,done:false,hint:false,c:0,t:0,streak:0,msg:''}};
+let saveT=0;
+const saveTest=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{S.test?store.set('t12.test',S.test):store.del('t12.test');},250);};
+const acc=id=>{const s=S.stats[id];return s&&s.t?s.c/s.t:null;};
+const weakAcc=id=>{const s=S.stats[id];return s&&s.t>=3?s.c/s.t:null;};
+function rec(id,ok){const s=S.stats[id]||(S.stats[id]={c:0,t:0});s.t++;if(ok)s.c++;store.set('t12.stats',S.stats);}
+const pctTxt=x=>Math.round(x*100)+'%';
+
+/* ---------- modal ---------- */
+let modalCb=null;
+function ask(title,body,yes,no,cb){$('#m-t').textContent=title;$('#m-b').textContent=body;$('#m-yes').textContent=yes;$('#m-no').textContent=no;modalCb=cb;$('#modal').hidden=false;$('#m-yes').focus();}
+function closeModal(){$('#modal').hidden=true;modalCb=null;}
+$('#m-no').onclick=closeModal;
+$('#m-yes').onclick=()=>{const cb=modalCb;closeModal();cb&&cb();};
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)closeModal();});
+
+/* ---------- câmpuri de răspuns ---------- */
+function fieldHTML(ex,val,dis){
+  const u=ex.uid,D=dis?'disabled':'';
+  const inp=(f,v,cls='',lab='')=>`<input class="ans ${cls}" id="in-${u}-${f}" data-u="${u}" data-f="${f}" value="${esc(v??'')}" ${D} autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" inputmode="text" placeholder="${lab||'răspuns'}" aria-label="${lab||'Răspuns'}">`;
+  const er='<small class="err">Scrie un număr: 2, −0,5 sau 3/4</small>';
+  switch(ex.type){
+    case 'num':return `<span class="fld">${inp('v',val)}${ex.unit?`<span class="unit">${ex.unit}</span>`:''}${er}</span>`;
+    case 'angle':return `<span class="fld">${inp('v',val)}<span class="unit">grade (°)</span>${er}</span>`;
+    case 'tf':return `<div class="row" role="group" aria-label="Adevărat sau fals"><button class="opt big" data-u="${u}" data-tf="1" aria-pressed="${val===true}" ${D} title="Adevărat">A</button><button class="opt big" data-u="${u}" data-tf="0" aria-pressed="${val===false}" ${D} title="Fals">F</button></div>`;
+    case 'cont':{const k=val&&val.k;return `<div class="row" role="group" aria-label="Continuitate"><button class="opt" data-u="${u}" data-k="cont" aria-pressed="${k==='cont'}" ${D}>continuă pe ℝ</button><button class="opt" data-u="${u}" data-k="disc" aria-pressed="${k==='disc'}" ${D}>discontinuă în x = …</button></div>
+      <div class="fld" style="margin-top:8px" ${k==='disc'?'':'hidden'}><label for="in-${u}-x">x =</label>${inp('x',val&&val.x,'sm','x')}${er}</div>`;}
+    case 'asym':return `<div class="row"><span class="fld"><label for="in-${u}-a">a =</label>${inp('a',val&&val.a,'sm','a')}</span><span class="fld"><label for="in-${u}-b">b =</label>${inp('b',val&&val.b,'sm','b')}</span></div>`;
+  }
+}
+function fbHTML(ex,val,st,open){
+  const ok=st==='ok';
+  const you=st==='empty'?'necompletat':st==='invalid'?userText(ex,val)+' <span class="small">(format nerecunoscut)</span>':userText(ex,val);
+  return `<div class="fb ${ok?'ok':'bad'}" role="status"><b class="h">${ok?'✅ Corect':'❌ Greșit'}</b>
+  ${ok?`<p>Răspuns: ${ansText(ex)}</p>`:`<p>Răspunsul tău: ${you}</p><p>Răspuns corect: <b>${ansText(ex)}</b></p>`}
+  <details class="sol" ${open?'open':''}><summary>Rezolvare pas cu pas</summary>${ex.solFig?`<div>${figHTML(ex.solFig)}</div>`:''}<ol class="st">${ex.sol.map(l=>`<li>${nb(l)}</li>`).join('')}</ol></details></div>`;
+}
+function getVal(u){if(S.pr.ex&&S.pr.ex.uid===u)return S.pr.val;return S.test?S.test.ans[u]:undefined;}
+function setVal(u,v){if(S.pr.ex&&S.pr.ex.uid===u){S.pr.val=v;return;}if(S.test){S.test.ans[u]=v;saveTest();updateBar();}}
+function findEx(u){if(S.pr.ex&&S.pr.ex.uid===u)return S.pr.ex;if(S.test)for(const it of S.test.items)for(const e of it.exs)if(e.uid===u)return e;return null;}
+function refreshBox(u,focus){const ex=findEx(u),box=$(`[data-box="${u}"]`);if(!ex||!box)return;box.innerHTML=fieldHTML(ex,getVal(u),false);if(focus){const i=$(`#in-${u}-${focus}`);i&&i.focus();}}
+
+document.addEventListener('input',e=>{
+  const t=e.target;if(!t.matches('input.ans'))return;const u=t.dataset.u,f=t.dataset.f,ex=findEx(u);if(!ex)return;
+  let v=getVal(u);
+  if(f==='v')v=t.value;else if(f==='x')v={k:'disc',x:t.value};else v=Object.assign({},v||{},{[f]:t.value});
+  setVal(u,v);
+  const fld=t.closest('.fld');if(fld)fld.classList.toggle('inv',!blank(t.value)&&isNaN(parseNum(t.value)));
+  if(S.pr.ex&&S.pr.ex.uid===u&&S.pr.msg){S.pr.msg='';const m=$('#pr-msg');if(m)m.textContent='';}
+});
+document.addEventListener('focusout',e=>{const t=e.target;if(t.matches&&t.matches('input.ans')){const fld=t.closest('.fld');if(fld)fld.classList.toggle('inv',!blank(t.value)&&isNaN(parseNum(t.value)));}});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||!e.target.matches||!e.target.matches('input.ans'))return;e.preventDefault();
+  const u=e.target.dataset.u;
+  if(S.pr.ex&&S.pr.ex.uid===u){const ins=$$('#v-antrenament input.ans:not([disabled])');const i=ins.indexOf(e.target);if(i<ins.length-1)ins[i+1].focus();else prCheck();return;}
+  const ins=$$('#v-test input.ans:not([disabled])').filter(x=>x.offsetParent);const i=ins.indexOf(e.target);if(i>-1&&i<ins.length-1){ins[i+1].focus();}else e.target.blur();
+});
+
+/* ---------- click-uri ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.go){location.hash=b.dataset.go;return;}
+  if(b.dataset.tf!=null){const u=b.dataset.u;setVal(u,b.dataset.tf==='1');refreshBox(u);return;}
+  if(b.dataset.k){const u=b.dataset.u,prev=getVal(u)||{};setVal(u,b.dataset.k==='cont'?{k:'cont'}:{k:'disc',x:prev.x||''});refreshBox(u,b.dataset.k==='disc'?'x':null);return;}
+  const a=b.dataset.act;if(!a)return;
+  const acts={
+    start:startTest,finish:()=>tryFinish(),quit:()=>ask('Renunți la test?','Răspunsurile din acest test se pierd și nu intră în statistici.','Da, renunț','Continuă testul',()=>{S.test=null;saveTest();renderTest();}),
+    newtest:()=>{S.test=null;saveTest();renderTest();scrollTo(0,0);},
+    practiceWeak:()=>{S.pr.topic='weak';location.hash='antrenament';nextPractice();},
+    topic:()=>{S.pr.topic=b.dataset.t;nextPractice(true);},
+    hint:()=>{S.pr.hint=true;renderPractice();},
+    prcheck:()=>prCheck(),next:()=>nextPractice(true),
+    learn:()=>{location.hash='teorie';const d=$('#th-'+S.pr.ex.topic);if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:'start'}),30);}},
+    trainTopic:()=>{S.pr.topic=b.dataset.t;location.hash='antrenament';nextPractice();},
+    reset:()=>ask('Resetezi progresul?','Se șterg toate statisticile pe teme și istoricul testelor. Testul în curs rămâne.','Da, resetează','Anulează',()=>{S.stats={};S.hist=[];store.del('t12.stats');store.del('t12.hist');renderProgress();}),
+    opt:()=>{}
+  };
+  acts[a]&&acts[a]();
+});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='o-timer'||t.id==='o-adapt'){S.opts={timer:$('#o-timer').checked,adapt:$('#o-adapt').checked};store.set('t12.opts',S.opts);renderTest();const f=$('#'+t.id);f&&f.focus();}});
+
+/* ================= TEST ================= */
+function planCounts(adapt){
+  const c={};TOPICS.forEach(t=>c[t.id]=3);if(!adapt)return c;
+  const ids=TOPICS.map(t=>t.id);
+  const weak=ids.filter(id=>weakAcc(id)!==null&&weakAcc(id)<.7).sort((x,y)=>weakAcc(x)-weakAcc(y));if(!weak.length)return c;
+  const donors=ids.filter(id=>!weak.includes(id)).sort((x,y)=>(weakAcc(y)??.69)-(weakAcc(x)??.69));
+  for(let round=0;round<2;round++)for(const w of weak){const d=donors.find(id=>c[id]>2);if(!d)return c;c[d]--;c[w]++;}
+  return c;
+}
+function startTest(){
+  const plan=planCounts(S.opts.adapt);
+  const items=TOPICS.map(t=>{const exs=[],seen=new Set();let g=0;while(exs.length<plan[t.id]&&g++<300){const e=gen(t.id);if(seen.has(e.q))continue;seen.add(e.q);exs.push(e);}return {t:t.id,exs};});
+  S.test={items,ans:{},start:Date.now(),endAt:S.opts.timer?Date.now()+90*60000:null,done:false};
+  store.set('t12.test',S.test);renderTest();scrollTo(0,0);
+}
+const allEx=()=>S.test?S.test.items.flatMap(i=>i.exs):[];
+function tryFinish(){
+  const n=allEx().filter(e=>!answered(e,S.test.ans[e.uid])).length;
+  if(n)ask(n===1?'Mai ai un exercițiu necompletat':`Mai ai ${n} exerciții necompletate`,'Exercițiile necompletate se punctează cu 0. Verifici acum?','Verifică acum','Înapoi la test',()=>finishTest(false));
+  else finishTest(false);
+}
+function finishTest(auto){
+  const T=S.test;if(!T||T.done)return;let s=0;
+  for(const e of allEx()){const st=check(e,T.ans[e.uid]);T.ans['_st_'+e.uid]=st;if(st==='ok')s++;rec(e.topic,st==='ok');}
+  T.done=true;T.auto=!!auto;T.end=Date.now();T.score=s;
+  S.hist.push({at:T.end,s,n:allEx().length,min:Math.round((T.end-T.start)/60000)});S.hist=S.hist.slice(-30);store.set('t12.hist',S.hist);
+  store.set('t12.test',T);renderTest();scrollTo(0,0);
+}
+function timeLeft(){return S.test&&S.test.endAt?S.test.endAt-Date.now():null;}
+const mmss=ms=>{ms=Math.max(0,ms);const t=Math.ceil(ms/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0');};
+function updateBar(){
+  const T=S.test;if(!T||T.done)return;const ex=allEx(),n=ex.filter(e=>answered(e,T.ans[e.uid])).length;
+  const i=$('#bar-n');if(i)i.innerHTML=`<b>${n}</b> din ${ex.length} completate`;const b=$('#bar-p');if(b)b.style.width=(n/ex.length*100)+'%';
+}
+function tick(){
+  const T=S.test;if(!T||T.done||!T.endAt)return;const l=timeLeft(),el=$('#timer');
+  if(el){el.textContent=mmss(l);el.classList.toggle('lo',l<10*60000);}
+  if(l<=0)finishTest(true);
+}
+setInterval(tick,1000);
+
+function renderTest(){
+  const v=$('#v-test'),T=S.test;
+  if(!T){
+    const plan=planCounts(S.opts.adapt),last=S.hist[S.hist.length-1],tot=Object.values(plan).reduce((a,b)=>a+b,0);
+    const extra=TOPICS.some(t=>plan[t.id]!==3);
+    v.innerHTML=`<div class="card"><h2>Test nou</h2><p class="mute" style="margin:0">${tot} de exerciții generate aleatoriu, câte un item pentru fiecare temă — exact ca la teză. Primești punctaj pe exercițiu, pe temă și total, plus rezolvările.</p>
+      <ul class="plan">${TOPICS.map(t=>{const a=weakAcc(t.id),k=plan[t.id];return `<li><span class="n">${t.n}</span><span>${t.name}${a!==null&&a<.7?` <span class="tag">slab · ${pctTxt(a)}</span>`:''}</span><span class="dots" aria-label="${k} exerciții">${Array.from({length:k},(_,i)=>`<i class="${i>=3?'x':''}"></i>`).join('')}</span></li>`;}).join('')}</ul>
+      ${extra?'<p class="small mute" style="margin:-4px 0 10px">Punctele roșii sunt exerciții în plus la temele unde ai sub 70%.</p>':''}
+      <label class="sw" for="o-timer"><span>Cronometru 90 de minute<small>La final testul se verifică automat.</small></span><input type="checkbox" id="o-timer" ${S.opts.timer?'checked':''}></label>
+      <label class="sw" for="o-adapt" style="margin-bottom:14px"><span>Test adaptiv<small>Mai multe exerciții din temele slabe (sub 70%), dar toate temele rămân.</small></span><input type="checkbox" id="o-adapt" ${S.opts.adapt?'checked':''}></label>
+      <button class="btn p w" data-act="start">Începe testul</button>
+      ${last?`<p class="small mute" style="margin:12px 0 0;text-align:center">Ultimul test: ${last.s} din ${last.n} (${pctTxt(last.s/last.n)})</p>`:''}</div>`;
+    return;
+  }
+  const done=T.done,exs=allEx();
+  let head='';
+  if(done){
+    const s=T.score,n=exs.length,p=s/n;
+    const msg=p>=.9?'Excelent — ești gata de teză!':p>=.7?'Bine! Mai repetă temele marcate cu roșu.':'Mai exersează temele marcate cu roșu — rezolvările de mai jos te ajută.';
+    const rows=T.items.map(it=>{const t=TI[it.t],k=it.exs.filter(e=>T.ans['_st_'+e.uid]==='ok').length,q=k/it.exs.length;
+      return `<div class="trow"><b>${t.n}. ${t.name}</b><span class="pct ${q<.7?'lo':'hi'}">${k}/${it.exs.length}</span><div class="bar"><i class="${q<.7?'lo':''}" style="width:${Math.max(q*100,0)}%"></i></div></div>`;}).join('');
+    head=`<div class="card">${T.auto?'<div class="banner">Timpul a expirat — testul a fost verificat automat.</div>':''}
+      <div class="score"><span class="big">${s}<small> / ${n}</small></span><span class="pct ${p<.7?'lo':'hi'}" style="font-size:22px">${pctTxt(p)}</span></div>
+      <p style="margin:6px 0 12px">${msg}</p>
+      <h3 style="margin:8px 0 2px">Pe teme</h3>${rows}
+      <div class="row" style="margin-top:16px"><button class="btn p" data-act="newtest">Test nou</button>${s<n?'<button class="btn" data-act="practiceWeak">Exersează punctele slabe</button>':''}</div>
+      <p class="small mute" style="margin:12px 0 0">Mai jos: fiecare exercițiu cu răspunsul corect. Rezolvările greșelilor sunt deschise.</p></div>`;
+  }
+  const items=T.items.map(it=>{const t=TI[it.t];
+    const fig=it.t==='cub'?cubeSVG():it.t==='ase'?triSVG(.42):'';
+    return `<div class="card item"><div class="ihead"><span class="num">${t.n}</span><div><h3>${t.title}${it.exs.length>3?` <span class="tag">+${it.exs.length-3}</span>`:''}</h3><p class="intro">${t.intro}</p></div></div>
+      ${fig?`<div>${fig}</div>`:''}
+      ${it.exs.map((e,j)=>{const val=T.ans[e.uid],st=T.ans['_st_'+e.uid];return `<div class="ex"><span class="lt">${'abcdefg'[j]})</span><div><div class="q">${nb(e.q)}</div>
+        <div class="box" data-box="${e.uid}">${fieldHTML(e,val,done)}</div>${done?fbHTML(e,val,st,st!=='ok'):''}</div></div>`;}).join('')}</div>`;}).join('');
+  const bot=done?'':`<div class="bot"><div class="info"><div class="l1"><span id="bar-n"></span>${T.endAt?`<span>Timp: <span class="timer" id="timer"></span></span>`:''}</div><div class="bar"><i id="bar-p" style="width:0"></i></div></div><button class="btn p" data-act="finish">Verifică</button></div>`;
+  v.innerHTML=head+items+(done?`<div class="row" style="justify-content:center"><button class="btn p" data-act="newtest">Test nou</button></div>`:`<p style="text-align:center;margin:0 0 12px"><button class="btn g" data-act="quit">Renunță la test</button></p>`)+bot;
+  updateBar();tick();
+}
+
+/* ================= ANTRENAMENT ================= */
+function pickWeak(){
+  const ws=TOPICS.map(t=>{const a=acc(t.id);return a===null?.6:a<.7?1.2+(.7-a)*3:.15;});
+  let r=Math.random()*ws.reduce((a,b)=>a+b,0);for(let i=0;i<ws.length;i++){r-=ws[i];if(r<=0)return TOPICS[i].id;}return TOPICS[TOPICS.length-1].id;
+}
+function nextPractice(focus){
+  if(!S.pr.topic)S.pr.topic=Object.keys(S.stats).length?'weak':'mix';
+  const tp=S.pr.topic,prev=S.pr.ex&&S.pr.ex.q;
+  let id=tp==='weak'?pickWeak():tp==='mix'?pick(TOPICS).id:tp,e;let g=0;do{e=gen(id);}while(e.q===prev&&g++<20);
+  Object.assign(S.pr,{ex:e,val:null,done:false,hint:false,msg:''});renderPractice();
+  if(focus){const i=$('#v-antrenament input.ans');if(i&&matchMedia('(hover:hover)').matches)i.focus();else{const c=$('#pr-card');c&&c.scrollIntoView({block:'nearest'});}}
+}
+function prCheck(){
+  const P=S.pr;if(!P.ex||P.done)return;const st=check(P.ex,P.val);
+  if(st==='empty'){P.msg='Scrie sau alege un răspuns mai întâi.';$('#pr-msg').textContent=P.msg;return;}
+  if(st==='invalid'){P.msg='Nu recunosc formatul. Scrie un număr: 2, −0,5 sau 3/4.';$('#pr-msg').textContent=P.msg;return;}
+  P.done=true;P.st=st;P.t++;if(st==='ok'){P.c++;P.streak++;}else P.streak=0;rec(P.ex.topic,st==='ok');renderPractice();
+  const n=$('#pr-next');n&&n.focus({preventScroll:true});const f=$('#pr-card .fb');f&&f.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function renderPractice(){
+  const v=$('#v-antrenament'),P=S.pr;if(!P.ex){nextPractice();return;}
+  const e=P.ex,t=TI[e.topic];
+  const chips=[['weak','Punctele mele slabe'],['mix','Toate temele'],...TOPICS.map(t=>[t.id,t.n+'. '+t.name])];
+  const noData=P.topic==='weak'&&!Object.keys(S.stats).length;
+  v.innerHTML=`<div class="chips" role="group" aria-label="Alege tema">${chips.map(([id,l])=>`<button class="chip" data-act="topic" data-t="${id}" aria-pressed="${P.topic===id}">${l}</button>`).join('')}</div>
+  <div class="sess"><span>Sesiune: <b>${P.c} din ${P.t}</b> corecte</span><span>${P.streak>1?`Serie: <b>${P.streak}</b> la rând`:''}</span></div>
+  ${noData?'<p class="small mute" style="margin:-4px 0 10px">Încă nu ai date — primești exerciții din toate temele până afli unde greșești.</p>':''}
+  <div class="card" id="pr-card"><p class="kicker">Tema ${t.n} · ${t.name}</p><p class="intro" style="margin:0 0 6px">${t.intro}</p>
+    ${e.fig?`<div>${figHTML(e.fig)}</div>`:''}
+    <div class="q" style="font-size:17px">${nb(e.q)}</div>
+    <div class="box" data-box="${e.uid}">${fieldHTML(e,P.val,P.done)}</div>
+    <p class="msg" id="pr-msg" aria-live="polite">${esc(P.msg)}</p>
+    ${P.hint&&!P.done?`<div class="hintbox"><b>Indiciu:</b> ${e.hint}</div>`:''}
+    ${P.done?fbHTML(e,P.val,P.st,true):''}
+    <div class="row" style="margin-top:12px">${P.done?`<button class="btn p" id="pr-next" data-act="next">Următorul →</button><button class="btn g" data-act="learn">Teoria temei</button>`:`<button class="btn p" data-act="prcheck">Verifică</button>${P.hint?'':'<button class="btn" data-act="hint">Indiciu</button>'}`}</div>
+  </div>`;
+  const ch=$('.chip[aria-pressed=true]',v);if(ch&&ch.scrollIntoView)ch.scrollIntoView({block:'nearest',inline:'center'});
+}
+
+/* ================= TEORIE ================= */
+const TH={
+ lim:{r:[`Dacă la x = c obții ${mx(F('0','0'))}, numărătorul și numitorul se divid la (x − c).`,`Descompune: a² − b² = (a − b)(a + b), x² + px + q = (x − x₁)(x − x₂); simplifică prin (x − c), apoi înlocuiește x = c.`],
+   e:`${mx(`${LIM('−2')} ${F('x² + 5x + 6','x + 2')} = ${LIM('−2')} ${F('(x + 2)(x + 3)','x + 2')} = ${LIM('−2')} (x + 3) = 1`)}`},
+ pa:{r:['aₙ = a₁ + (n − 1)r, &nbsp; Sₙ = n/2·[2a₁ + (n − 1)r].','„cu d mai mult” ⇒ r = d; „cu d mai puțin” ⇒ r = −d. Obții o ecuație de gradul II în n.','Păstrezi soluția naturală pentru care toți termenii sunt pozitivi (dacă sunt două, pe cea mai mică).'],
+   e:'Biciclist: a₁ = 20, r = −2, Sₙ = 90 ⇒ n/2·[40 − 2(n − 1)] = 90 ⇒ n² − 21n + 90 = 0 ⇒ n = 6 sau n = 15. La n = 15, a₁₅ = −8 &lt; 0 ⇒ <b>n = 6 ore</b>.'},
+ cont:{r:['f este continuă în x = a ⇔ l<sub>s</sub> = l<sub>d</sub> = f(a).','Pe fiecare interval ramurile (polinoame, funcții raționale definite) sunt continue, deci verifici doar punctul de racord.',`Pentru ${mx(F('x² − k²','x − k'))} simplifici: = x + k.`],
+   e:'f(x) = 2x + 1 (x ≤ 2), x² + 1 (x &gt; 2): l<sub>s</sub> = 5, l<sub>d</sub> = 5, f(2) = 5 ⇒ <b>continuă pe ℝ</b>.'},
+ pg:{r:['a, b, c (nenule) formează o progresie geometrică ⇔ b² = a·c.',`log<sub>m</sub> mⁿ = n, deci k<sup>log<sub>m</sub> mⁿ</sup> = kⁿ.`,'Pentru kˣ, kʸ, kᶻ: progresie geometrică ⇔ 2y = x + z.'],
+   e:`${mx(`2<sup>log₃ 9</sup>, 2³, 2<sup>log₃ 81</sup>`)} = 2², 2³, 2⁴: 2·3 = 2 + 4 ⇒ <b>A</b>.`},
+ der:{r:['(ln x)′ = 1/x, (ax)′ = a; domeniul lui ln x este x &gt; 0.',`f(x) = −ax + b·ln x ⇒ f′(x) = ${mx(F('b − ax','x'))}; cum x &gt; 0, semnul este dat de b − ax.`,'f′(x) ≤ 0 ⇔ x ≥ b/a ⇒ cea mai mică soluție este b/a.'],
+   e:`f(x) = −3x + 2 ln x: f′(x) = ${mx(F('2 − 3x','x'))} ≤ 0 ⇔ x ≥ ${mx(F(2,3))} ⇒ <b>x = 2/3</b>.`},
+ trig:{r:[`Pentru t → 0: sin t ~ t și 1 − cos t ~ ${mx(F('t²','2'))}.`,`Rezultat: ${mx(`${LIM('0')} ${F('cos ax − cos bx','sin² kx')} = ${F('b² − a²','2k²')}`)}; cu x² la numitor: ${mx(F('b² − a²','2'))}.`],
+   e:`${mx(`${LIM('0')} ${F('cos 5x − cos 3x','sin² 2x')}`)}: numărătorul ~ ${mx(F('9x² − 25x²','2'))} = −8x², numitorul ~ 4x² ⇒ <b>−2</b>.`},
+ asim:{r:['y = mx + n este asimptotă oblică: m = lim f(x)/x, n = lim [f(x) − mx], x → ±∞.',`Pentru ${mx(`f(x) = ${F('ax³ + bx² + c','x² + px + q')}`)}: m = a și n = b − a·p.`],
+   e:`f(x) = ${mx(F('ax³ + bx² + 1','x² + 2x − 3'))}, y = 2x + 1 ⇒ a = 2; b − 2·2 = 1 ⇒ <b>a = 2, b = 5</b>.`},
+ cub:{r:['Muchia: a; diagonala unei fețe: a√2; diagonala cubului: a√3.','Recunoaște triunghiul (echilateral ⇒ 60°, dreptunghic isoscel ⇒ 45°) sau folosește teorema cosinusului:',`cos Q = ${mx(F('QP² + QR² − PR²','2·QP·QR'))}.`],
+   e:'∠AB₁C: AB₁ = B₁C = AC = a√2 ⇒ triunghi echilateral ⇒ <b>60°</b>. ∠AC₁B: ΔABC₁ dreptunghic în B, cos = BC₁/AC₁ = √2/√3 ⇒ <b>≈ 35,3°</b>.'},
+ ase:{r:['MN ∥ AC ⇒ ΔBMN ∼ ΔBAC ⇒ BM/BA = BN/BC = MN/AC.','Deci MN = AC·BM/BA. Atenție: raportul este BM/BA (segmentul de lângă B, împărțit la toată latura).'],
+   e:'MB : MA = 2 : 3, AC = 25 cm ⇒ BM/BA = 2/5 ⇒ MN = 25·2/5 = <b>10 cm</b>.'}
+};
+function renderTheory(){
+  $('#v-teorie').innerHTML=`<h2>Teorie pe scurt</h2><p class="mute" style="margin:0 0 14px">Regula și un exemplu rezolvat pentru fiecare item al tezei.</p>`+
+  TOPICS.map(t=>`<details class="th" id="th-${t.id}"><summary><span class="num">${t.n}</span>${t.name}</summary><div class="in">
+    <ul style="margin:0;padding-left:20px">${TH[t.id].r.map(l=>`<li style="margin:4px 0">${l}</li>`).join('')}</ul>
+    ${t.id==='cub'?cubeSVG():t.id==='ase'?triSVG(.4):''}
+    <div class="exm"><b>Exemplu</b>${TH[t.id].e}</div>
+    <button class="btn" data-act="trainTopic" data-t="${t.id}">Exersează această temă</button></div></details>`).join('');
+}
+
+/* ================= PROGRES ================= */
+function renderProgress(){
+  const tot=Object.values(S.stats).reduce((a,s)=>[a[0]+s.c,a[1]+s.t],[0,0]);
+  const rows=TOPICS.map(t=>{const s=S.stats[t.id],a=acc(t.id);
+    return `<div class="trow"><b>${t.n}. ${t.name}</b><span class="pct ${a===null?'':a<.7?'lo':'hi'}">${a===null?'<span class="mute small">fără date</span>':`${pctTxt(a)} <span class="mute small">(${s.c}/${s.t})</span>`}</span>
+      <div class="bar" role="img" aria-label="${a===null?'fără date':pctTxt(a)}"><i class="${a!==null&&a<.7?'lo':''}" style="width:${a===null?0:a*100}%"></i></div></div>`;}).join('');
+  const weak=TOPICS.filter(t=>{const a=acc(t.id);return a!==null&&a<.7;});
+  const h=S.hist.slice(-8).reverse();
+  $('#v-progres').innerHTML=`<div class="card"><h2>Progresul tău</h2>
+    ${tot[1]?`<div class="score"><span class="big">${pctTxt(tot[0]/tot[1])}</span><span class="mute">${tot[0]} corecte din ${tot[1]} răspunsuri</span></div>
+    <p style="margin:8px 0 4px">${weak.length?`De lucrat: ${weak.map(t=>`<b>${t.name}</b>`).join(', ')}.`:'Toate temele exersate sunt peste 70%.'}</p>
+    ${weak.length?'<button class="btn" data-act="practiceWeak" style="margin:6px 0 6px">Exersează punctele slabe</button>':''}`
+    :`<p class="mute">Încă nu ai răspuns la niciun exercițiu. Fă un test sau intră la Antrenament.</p>`}
+    <div style="margin-top:8px">${rows}</div><p class="small mute" style="margin:8px 0 0">Roșu = sub 70% (temă slabă). Se calculează din teste și antrenament.</p></div>
+    ${h.length?`<div class="card"><h3>Ultimele teste</h3><ul class="hist">${h.map(x=>`<li><span>${new Date(x.at).toLocaleString('ro-RO',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span><span><b>${x.s}/${x.n}</b> · ${pctTxt(x.s/x.n)}${x.min!=null?` · ${x.min} min`:''}</span></li>`).join('')}</ul></div>`:''}
+    <div class="card"><h3>Resetează progresul</h3><p class="mute small" style="margin:4px 0 12px">Șterge statisticile pe teme și istoricul testelor de pe acest dispozitiv.</p><button class="btn d" data-act="reset">Resetează progresul</button></div>`;
+}
+
+/* ================= navigare ================= */
+const VIEWS=['test','antrenament','teorie','progres'];
+function show(){
+  let h=location.hash.slice(1);if(!VIEWS.includes(h))h='test';
+  for(const x of VIEWS){$('#v-'+x).hidden=x!==h;$('#tab-'+x).setAttribute('aria-selected',x===h);}
+  if(h==='test')renderTest();else if(h==='antrenament')renderPractice();else if(h==='teorie')renderTheory();else renderProgress();
+}
+addEventListener('hashchange',()=>{show();scrollTo(0,0);});
+
+function boot(d){
+  if(d&&d.test&&!S.test)S.test=d.test;
+  if(S.test&&!S.test.done&&S.test.endAt&&S.test.endAt<=Date.now())finishTest(true);
+  show();
+  setTimeout(()=>{try{const r=selfTest(40),p=parserTest();if(r.ok&&!p.length)console.info('Autotest generatoare: OK');else console.warn('Autotest: probleme',r,p);}catch(e){console.warn('Autotest eșuat',e);}},800);
+}
+try{window.claude?.hot?.snapshot?.(()=>({test:S.test}));}catch(e){}
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+})();
+</script>
+</body>
+</html>
