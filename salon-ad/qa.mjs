@@ -1,0 +1,11 @@
+// Checks each settled text box, HUD and phone control against the safe zone, at 5 fps, for every variant. Exit code 1 on any failure.
+import { chromium } from 'playwright'; import { resolve } from 'node:path'; import { pathToFileURL } from 'node:url';
+const b = await chromium.launch(); let bad = 0, n = 0; const jobs = []; for (const ratio of ['9x16', '1x1', '16x9']) for (const lang of ['ro', 'ru', 'en']) for (const hook of ['A', 'B', 'C']) jobs.push({ ratio, lang, hook });
+const total = jobs.length; await Promise.all([1, 2, 3].map(async () => { let j; while ((j = jobs.shift())) { const p = await b.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
+  // the 'type' and 'hud' layers share all layout code with 'full' and need no 3D, so this is quick
+  for (const layer of ['type', 'hud']) { await p.goto(pathToFileURL(resolve('ad.html')) + '?' + new URLSearchParams({ ...j, layer, render: 1 })); await p.evaluate(() => AD.ready);
+    const r = await p.evaluate(() => { const [x, y, w, h] = AD.safe, out = {}; if (AD.cfg.layer === 'type') for (let f = 0; f < AD.frames; f++) { if (f / 30 >= 7.5 && f / 30 < 7.6) continue; const c = AD.draw(f), px = c.getContext('2d').getImageData(0, 0, AD.W, AD.H).data; let on = 0; for (let i = 3; i < px.length; i += 4 * 97) on += px[i] > 200; if (on < 40) out['blank' + f] = ['no caption on screen', on]; } const ids = new Set(); let c = 0; for (let f = 0; f < AD.frames; f += 6) { const B = AD.audit(f); for (const a of B) { c++; ids.add(a.id); if (a.x < x - 1 || a.y < y - 1 || a.x + a.w > x + w + 1 || a.y + a.h > y + h + 1) out[a.id] = [f / 30, ...[a.x, a.y, a.w, a.h].map(Math.round)]; }
+        for (let i = 0; i < B.length; i++) for (let k = i + 1; k < B.length; k++) { const p = B[i], q = B[k], ox = Math.min(p.x + p.w, q.x + q.w) - Math.max(p.x, q.x), oy = Math.min(p.y + p.h, q.y + q.h) - Math.max(p.y, q.y); if (ox > 1 && oy > 1) out[p.id + '×' + q.id] = [f / 30, 'overlap']; } } return { c, out, ids: ids.size }; }); n += r.c;
+    if (Object.keys(r.out).length || errs.length || !r.ids) { bad++; console.log('FAIL', j, layer, r.out, errs); } }
+  await p.close(); } }));
+await b.close(); console.log(`${total} variants, ${n} boxes checked, ${bad} failures`); process.exit(bad ? 1 : 0);
